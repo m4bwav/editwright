@@ -4,7 +4,7 @@ kind: kb
 checked: 2026-12-03
 summary: Read when the author revised one fact (a date, a place, a price, a format) and other lines may still state the old one.
 ---
-Idea from awesome-llm-apps ripple (Apache-2.0), written fresh. A method, not yet checked against real manuscripts.
+Idea from awesome-llm-apps ripple (harvest alla-ripple, https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/advanced_llm_apps/ripple, Apache-2.0), written fresh. A method, not yet checked against real manuscripts.
 
 1. Take the before and after wording. Run `EW ripple <job> --before "..." --after "..."` for candidate paragraphs. It is a prefilter: read the rest too when the piece is short.
 2. For each candidate ask one question: was it compatible with BEFORE, and is it incompatible with AFTER, in its own words, for the same entity, event and time?

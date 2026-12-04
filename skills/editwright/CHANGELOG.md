@@ -4,6 +4,12 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261203-4 · 2026-12-03 · Provenance link for changed-fact.md
+- because: user request (harvest provenance rule)
+- files: kb/changed-fact.md (header)
+
+The provenance line names the harvest ID alla-ripple and links the source folder.
+
 ### C-20261203-3 · 2026-12-03 · Release 0.6.0
 - because: C-20261203-2
 - files: plugin.json, .claude-plugin/plugin.json, scripts/ew.py (VERSION), SKILL.md (metadata.version), evergreen.json (version)
