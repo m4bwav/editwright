@@ -4,6 +4,16 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261203-3 · 2026-12-03 · Release 0.6.0
+- because: C-20261203-2
+- files: plugin.json, .claude-plugin/plugin.json, scripts/ew.py (VERSION), SKILL.md (metadata.version), evergreen.json (version)
+- Version 0.5.0 to 0.6.0. Minor: a new `ripple` command and an optional `action` field.
+
+### C-20261203-2 · 2026-12-03 · Changed-fact ripple pass: rubric, `ew.py ripple`, fix-action checks in suggest
+- because: user request (harvest alla-ripple, Apache-2.0 ripple app in Shubhamsaboo/awesome-llm-apps); method unverified against real manuscripts
+- files: kb/changed-fact.md (new), kb/INDEX.md, kb/line-copy-proof.md (Continuity pointer), SKILL.md (Step 2), references/suggestion-format.md (`action`), scripts/ew.py (ripple, check_action, no-op change check), tests/test_ew.py (TestRipple)
+- When the author revises one fact, `EW ripple <job> --before ... --after ...` lists paragraphs that share a changed term, for the agent to rank conflict or review. Suggest now refuses a change identical to its quote, and checks an optional `action` (replace, delete, keep, query): delete may not carry text, keep and query take no change. The rubric got its own kb file because line-copy-proof.md was at the byte cap; the Continuity line points to it.
+
 ### C-20261203-1 · 2026-12-03 · Beta read: no-lookahead simulated readers and a recall test
 - because: user request (harvest alla-first-reader, Apache-2.0 first-reader skill in Shubhamsaboo/awesome-llm-apps); method unverified against real readers
 - files: kb/beta-read.md (new), kb/INDEX.md, SKILL.md (Step 3, item 1)

@@ -28,7 +28,7 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 # Default limits on AI-written words that apply may bring in while human-authored mode is on.
 # Reasons: ai-docs/decisions (word thresholds). Fiction, poetry and scripts: none at all.
@@ -776,6 +776,51 @@ def cmd_check(a):
 
 # ---------------------------------------------------------------- show and chunk
 
+# Idea from awesome-llm-apps ripple (Apache-2.0), written fresh.
+RIPPLE_STOP = set("""a an the and or but if then than that this these those of in on at to for from by with as is are was
+were be been being it its into over under about will would can could shall should may might must not no only also
+there their they them we you your our he she his her i my me do does did has have had so such each every any all""".split())
+RIPPLE_WORD = r"[A-Za-z][A-Za-z'-]*|[0-9]+(?:[.,:/][0-9]+)*"
+
+
+def ripple_terms(before, after):
+    """Words a stale paragraph may still use: content words in BEFORE or AFTER but not both, plus names and numbers in BEFORE."""
+    bw, aw = re.findall(RIPPLE_WORD, before), re.findall(RIPPLE_WORD, after)
+    bl, al = {w.lower() for w in bw}, {w.lower() for w in aw}
+    terms = {w for w in bl ^ al if w not in RIPPLE_STOP and (len(w) > 3 or w[0].isdigit())}
+    terms |= {w.lower() for w in bw if (w[0].isupper() or w[0].isdigit()) and w.lower() not in RIPPLE_STOP}
+    return sorted(terms)
+
+
+def ripple_candidates(text, before, after):
+    """(terms, [(para number, matched terms)]) for paragraphs sharing a changed term; a prefilter, the agent classifies."""
+    terms = ripple_terms(before, after)
+    out = []
+    for i, p in enumerate(paragraphs(text), 1):
+        toks = {w.lower() for w in re.findall(RIPPLE_WORD, p)}
+        # a 5-letter stem catches remote/remotely and attend/attendance
+        hit = sorted(t for t in terms if any(w == t or (len(t) > 5 and w.startswith(t[:5])) for w in toks))
+        if hit:
+            out.append((i, hit))
+    return terms, out
+
+
+def cmd_ripple(a):
+    jdir = resolve_job(a.job, a.works)
+    text = read_text(jdir / "clean.md")
+    paras = paragraphs(text)
+    terms, cands = ripple_candidates(text, a.before, a.after)
+    if a.json:
+        print(json.dumps({"terms": terms, "candidates": [{"para": n, "terms": t, "text": paras[n - 1]} for n, t in cands]},
+                         ensure_ascii=False, indent=2))
+        return 0
+    print("changed terms: %s" % (", ".join(terms) or "(none)"))
+    print("%d candidate paragraph(s); classify each with kb/changed-fact.md (conflict, review or leave)" % len(cands))
+    for n, t in cands:
+        print("[P%d] (%s) %s" % (n, ", ".join(t), paras[n - 1]))
+    return 0
+
+
 def cmd_show(a):
     jdir = resolve_job(a.job, a.works)
     paras = paragraphs(read_text(jdir / (a.file or "clean.md")))
@@ -1103,6 +1148,27 @@ def next_id(existing):
     return "S-%03d" % ((max(nums) if nums else 0) + 1)
 
 
+# Idea from awesome-llm-apps ripple (Apache-2.0), written fresh.
+FIX_ACTIONS = ("replace", "delete", "keep", "query")
+
+
+def check_action(s, ch):
+    """Optional fix action from a changed-fact pass: replace needs new text, delete is an empty cut, keep and query change nothing."""
+    act = s.get("action")
+    if act is None:
+        return
+    sid = s.get("id", "?")
+    if act not in FIX_ACTIONS:
+        raise ValueError("%s: action must be one of %s" % (sid, ", ".join(FIX_ACTIONS)))
+    rep = None if ch is None else ch.get("replace")
+    if act == "replace" and not rep:
+        raise ValueError("%s: action replace needs a non-empty change.replace" % sid)
+    if act == "delete" and rep != "":
+        raise ValueError("%s: action delete carries no text; use change.replace \"\"" % sid)
+    if act in ("keep", "query") and ch is not None:
+        raise ValueError("%s: action %s takes no change" % (sid, act))
+
+
 def validate_suggestion(s, text, genre):
     for k in ("level", "category", "problem"):
         if not s.get(k):
@@ -1124,10 +1190,13 @@ def validate_suggestion(s, text, genre):
             raise ValueError("%s: a bracket is a cut; drop 'change' or make it a change item" % s.get("id", "?"))
         s["change"] = {"replace": ""}
         s["bracket"] = True
+    check_action(s, s.get("change"))
     ch = s.get("change")
     if ch is not None:
         if "replace" not in ch:
             raise ValueError("%s: change needs 'replace' (use \"\" for a cut)" % s.get("id", "?"))
+        if quote and ch["replace"] == quote:
+            raise ValueError("%s: the replacement is identical to the quote; drop the change or fix it" % s.get("id", "?"))
         pv = provenance(quote, ch["replace"], nearby_words(text, s.get("para")))
         s["provenance"] = pv
         s["ai_words"] = pv["new_word_count"]
@@ -1850,6 +1919,13 @@ def build_parser():
     p.add_argument("--firsts", action="store_true", help="first sentence of each paragraph only (skim test)")
     p.add_argument("--max-chars", type=int, default=25000)
     p.set_defaults(func=cmd_show)
+
+    p = sub.add_parser("ripple", help="list paragraphs that may still state a fact the author changed")
+    p.add_argument("job")
+    p.add_argument("--before", required=True, help="the old wording of the fact")
+    p.add_argument("--after", required=True, help="the new wording")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_ripple)
 
     p = sub.add_parser("chunk", help="split clean.md into chunks of whole paragraphs for long manuscripts")
     p.add_argument("job")

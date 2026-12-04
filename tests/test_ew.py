@@ -523,5 +523,59 @@ class TestJob(Base):
                          ["## Chapter 1", "It was dark.", "She waited."])
 
 
+# Invented fixture for the changed-fact ripple pass. Idea from awesome-llm-apps ripple (Apache-2.0), written fresh.
+WORKSHOP = (
+    "The Spring Writing Workshop meets in person only, at the library hall.\n\n"
+    "Remote attendees will get the Zoom link by email the day before.\n\n"
+    "Bring a laptop and a printed draft of your first chapter.\n\n"
+    "Joining online still counts toward the certificate.\n\n"
+    "Lunch is served at noon in the courtyard.\n"
+)
+
+
+class TestRipple(Base):
+    def test_number_at_sentence_end(self):
+        terms = ew.ripple_terms("Starts at 10.", "Starts at 11")
+        self.assertIn("10", terms)
+        self.assertNotIn("10.", terms)
+
+    def setUp(self):
+        super().setUp()
+        self.src.write_text(WORKSHOP, encoding="utf-8")
+        self.intake(genre="nonfiction")
+
+    def test_lists_stale_paragraphs(self):
+        code, out = self.ew("ripple", "story", "--before", "The workshop runs online over Zoom for remote attendance.",
+                            "--after", "The workshop meets in person only.", "--json")
+        self.assertEqual(code, 0, out)
+        got = json.loads(out)
+        paras = [c["para"] for c in got["candidates"]]
+        self.assertIn(2, paras)  # remote attendees and the Zoom link
+        self.assertIn(4, paras)  # joining online
+        self.assertNotIn(5, paras)
+        # recorded so a later change that floods candidates shows up
+        self.assertEqual(len(paras), 3, got)
+
+    def test_suggest_checks_fix_actions(self):
+        items = [
+            {"level": "fact", "category": "consistency", "para": 2, "quote": "Remote attendees",
+             "change": {"replace": "Remote attendees"}, "action": "replace", "problem": "No-op."},
+            {"level": "fact", "category": "consistency", "para": 4, "quote": "Joining online still counts toward the certificate.",
+             "change": {"replace": "Joining"}, "action": "delete", "problem": "Dead promise."},
+            {"level": "fact", "category": "consistency", "para": 2, "quote": "Zoom link", "action": "query",
+             "change": {"replace": ""}, "problem": "Query with a change."},
+            {"level": "fact", "category": "consistency", "para": 2, "quote": "Zoom link", "action": "query",
+             "problem": "Is there still a link to send?"},
+            {"level": "fact", "category": "consistency", "para": 4, "quote": "Joining online still counts toward the certificate.",
+             "change": {"replace": ""}, "action": "delete", "problem": "Online attendance is gone."},
+        ]
+        code, out = self.suggest(items)
+        self.assertEqual(code, 1, out)
+        self.assertIn("identical to the quote", out)
+        self.assertIn("delete carries no text", out)
+        self.assertIn("query takes no change", out)
+        self.assertIn("added 2 suggestion(s)", out)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

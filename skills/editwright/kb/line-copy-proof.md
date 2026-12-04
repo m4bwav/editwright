@@ -22,7 +22,7 @@ Scope limits per level: [levels.md](levels.md). Sources: [editing craft note](..
 ## Copy pass
 - Style sheet first: references, numbers, punctuation, word list, characters, places, timeline, world terms, deliberate deviations ([deliverables.md](deliverables.md)).
 - Spelling, grammar, usage, punctuation against the sheet.
-- Continuity: ages, eye colour, travel times, days of the week, who knows what.
+- Continuity: ages, eye colour, travel times, days of the week, who knows what. A revised fact: [changed-fact.md](changed-fact.md).
 - Dialogue and thought styling per Chicago 18 fiction guidance or the author's stated style.
 - Query obvious factual errors; do no research. Flag legal risks; do not solve them.
 - Queries valid, clear, concise, humble, numbered, polite (ACES).
