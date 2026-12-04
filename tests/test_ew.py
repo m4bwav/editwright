@@ -534,6 +534,11 @@ WORKSHOP = (
 
 
 class TestRipple(Base):
+    def test_number_at_sentence_end(self):
+        terms = ew.ripple_terms("Starts at 10.", "Starts at 11")
+        self.assertIn("10", terms)
+        self.assertNotIn("10.", terms)
+
     def setUp(self):
         super().setUp()
         self.src.write_text(WORKSHOP, encoding="utf-8")

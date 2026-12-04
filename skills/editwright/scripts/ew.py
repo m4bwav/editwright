@@ -780,7 +780,7 @@ def cmd_check(a):
 RIPPLE_STOP = set("""a an the and or but if then than that this these those of in on at to for from by with as is are was
 were be been being it its into over under about will would can could shall should may might must not no only also
 there their they them we you your our he she his her i my me do does did has have had so such each every any all""".split())
-RIPPLE_WORD = r"[A-Za-z][A-Za-z'-]*|[0-9][0-9.,:/]*"
+RIPPLE_WORD = r"[A-Za-z][A-Za-z'-]*|[0-9]+(?:[.,:/][0-9]+)*"
 
 
 def ripple_terms(before, after):
