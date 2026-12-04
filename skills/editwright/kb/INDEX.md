@@ -11,6 +11,7 @@ summary: Read first, to pick the one kb file the task needs.
 - [conflict-scenes.md](conflict-scenes.md): read when a quarrel or confrontation reads flat or repetitive (tag each line by stress behaviour).
 - [short-story.md](short-story.md): read when the piece is flash to novella or headed to a magazine or contest.
 - [line-copy-proof.md](line-copy-proof.md): read when running a line, copy or proof pass, weighing a repeated fix, or reading ew.py stats.
+- [changed-fact.md](changed-fact.md): read when the author changed one fact and other lines may still state the old one (`EW ripple`).
 - [long-manuscripts.md](long-manuscripts.md): read when the manuscript runs 80k to 150k words.
 - [syntax.md](syntax.md): read during a line or copy pass in any genre for agreement, paired markers, garden paths, misattached modifiers, centre-embedding, heavy last and known before new.
 - [nonfiction.md](nonfiction.md): read when checking an argument or facts, or choosing a style guide.
