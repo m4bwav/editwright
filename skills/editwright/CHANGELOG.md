@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261203-1 · 2026-12-03 · Beta read: no-lookahead simulated readers and a recall test
+- because: user request (harvest alla-first-reader, Apache-2.0 first-reader skill in Shubhamsaboo/awesome-llm-apps); method unverified against real readers
+- files: kb/beta-read.md (new), kb/INDEX.md, SKILL.md (Step 3, item 1)
+- "Beta read this" was a trigger with no method. Fresh-subagent readers now get one passage at a time and log lean in, drift or quit; a skimmer judges first sentences; a recall test shows what landed. Readers never suggest fixes.
+
 ### C-20261121-2 · 2026-11-21 · Release 0.5.0
 - because: C-20261121-1
 - files: plugin.json, .claude-plugin/plugin.json, scripts/ew.py (VERSION), SKILL.md (metadata.version), evergreen.json (version)
