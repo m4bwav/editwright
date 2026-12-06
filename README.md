@@ -17,6 +17,8 @@ Since 2026-08-14, text written by new Claude models carries a watermark (a versi
 
 ## Install
 
+New to this? Start with [Getting started](https://github.com/m4bwav/editwright/wiki/Getting-Started).
+
 Claude Code:
 
 ```
@@ -28,7 +30,7 @@ GitHub Copilot CLI: `copilot plugin marketplace add m4bwav/editwright`, then `co
 
 Claude Desktop and claude.ai: download `editwright.zip` from the [latest release](https://github.com/m4bwav/editwright/releases/latest), then Customize > Skills > Upload skill.
 
-It needs Python 3.9 or newer and nothing else. [readwright](https://github.com/m4bwav/readwright) helps with EPUB and PDF manuscripts.
+It needs [Python 3.9 or newer](https://github.com/m4bwav/editwright/wiki/Install-Python) and nothing else. [readwright](https://github.com/m4bwav/readwright) helps with EPUB and PDF manuscripts.
 
 ## Use
 
