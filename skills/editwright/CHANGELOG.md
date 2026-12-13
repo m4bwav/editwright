@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261212-1 · 2026-12-12 · Fiction KB: Cron scene card, three whys, named failures (0.6.2)
+- because: book harvest (Lisa Cron, Story Genius, ch. 8-15)
+- files: kb/fiction.md (Stakes and desire)
+- Five checkable questions: the scene card (plot job, change, conclusion, next action), three whys in order for a doubtful plot point, the string of equal obstacles, unexplained calm about known danger, and an ending told after the fact.
+
 ### C-20261205-1 · 2026-12-05 · Budget counts only read text (0.6.1)
 - because: user request (yellow size rows came from scripts and content that never enter the model's context)
 - files: scripts/budget.py
