@@ -27,6 +27,11 @@ Every item is a question. Report findings with locations and options; the author
 **Stakes and desire**
 - What does the protagonist want, what do they need, and do they differ? (Truby)
 - What wrong belief does each scene test? (Cron; use the questions, never cite her neuroscience as fact.)
+- Scene card: for each scene, can you name its plot job, what changes in it, what the POV character concludes, and the next concrete action? Flag a scene missing the inner conclusion or the next action. (Cron, Story Genius)
+- For a doubtful plot point ask three whys in order: does the plot need it, could it happen, does it fit the inner struggle? Report the first one it fails. (Cron)
+- Is the middle a string of equal obstacles, each solved like an ending, none changing the inner problem? Is any event untied to the inner struggle? (Cron)
+- Does a character shrug off a danger they know about with no earlier reason? (Cron)
+- At the end, is the realization shown in scene, or summarised afterwards? Is the final act shown with the reasoning behind it? (Cron)
 - Does anyone choose anything? Is there a choice at the crisis? (Baxter, Story Grid)
 - Does each rescue or lucky break use means planted earlier, or arrive from outside? (Dodd)
 
