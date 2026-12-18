@@ -117,3 +117,17 @@ Newest first. One entry per material finding; a quiet refresh gets one entry say
 - Sources: ../../ai-docs/research/2026-10-08-editing-craft.md
 - Magnitude: n/a (initial)
 - Applied: C-20261008-1 (SKILL.md passes, kb/levels.md, kb/deliverables.md, kb/fiction.md, kb/short-story.md, kb/line-copy-proof.md)
+
+### R-20261218-1 · 2026-12-18 · Epistemic Erosion: A New Error Class Beyond Hallucination in LLM Text Generation
+- Summary: When LLMs summarize or rewrite clinical, legal and scientific text, expressed certainty drifts: the commonest distortion is dropping a qualified claim entirely (66%), and surviving claims shift toward more certainty; no model scored above 0.49 on the Epistemic Faithfulness Score, and ROUGE/BERTScore barely track it. For editwright: after any rewrite, diff hedges and qualifiers (may, likely, suggest) source-to-output and flag dropped or strengthened ones.
+- Track: subject
+- Sources: https://doi.org/10.48448/5bap-w814
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
+
+### R-20261218-2 · 2026-12-18 · The Limits of Automatic Evaluation of Creativity in Large Language Models
+- Summary: Comparing human ratings of human and AI short stories on 11 creativity dimensions, LLM judges systematically preferred AI-written stories and common automatic metrics showed near-zero alignment with humans. For editwright: do not use an LLM judge or automatic metric to score creative quality; keep such verdicts to the human.
+- Track: subject
+- Sources: https://arxiv.org/abs/2608.23705
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
