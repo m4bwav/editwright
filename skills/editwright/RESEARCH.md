@@ -123,7 +123,7 @@ Newest first. One entry per material finding; a quiet refresh gets one entry say
 - Magnitude: n/a (initial)
 - Applied: C-20261008-1 (SKILL.md passes, kb/levels.md, kb/deliverables.md, kb/fiction.md, kb/short-story.md, kb/line-copy-proof.md)
 
-### R-20261218-1 · 2026-12-18 · Epistemic Erosion: A New Error Class Beyond Hallucination in LLM Text Generation
+### R-20261218-3 · 2026-12-18 · Epistemic Erosion: A New Error Class Beyond Hallucination in LLM Text Generation
 - Summary: When LLMs summarize or rewrite clinical, legal and scientific text, expressed certainty drifts: the commonest distortion is dropping a qualified claim entirely (66%), and surviving claims shift toward more certainty; no model scored above 0.49 on the Epistemic Faithfulness Score, and ROUGE/BERTScore barely track it. For editwright: after any rewrite, diff hedges and qualifiers (may, likely, suggest) source-to-output and flag dropped or strengthened ones.
 - Track: subject
 - Sources: https://doi.org/10.48448/5bap-w814
