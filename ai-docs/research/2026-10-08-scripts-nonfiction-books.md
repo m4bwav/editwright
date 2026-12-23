@@ -12,7 +12,7 @@ Research for editwright, 2026-10-08. Editwright diagnoses and suggests. It never
 Every claim has a source and the date it was checked. "Checked" means fetched or read in search results on 2026-10-08 unless another date is given.
 Where only a secondary source was reachable, the line says so.
 
-Related: the sibling skill `D:/m4bwa/Claude/Projects/Ai/cinewright/plugins/cinewright-craft/skills/cinewright-script/SKILL.md`.
+Related: the sibling skill `../cinewright/plugins/cinewright-craft/skills/cinewright-script/SKILL.md`.
 
 ## 1. Scripts
 
