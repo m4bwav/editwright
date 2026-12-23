@@ -576,6 +576,13 @@ class TestRipple(Base):
         self.assertIn("query takes no change", out)
         self.assertIn("added 2 suggestion(s)", out)
 
+    def test_the_script_and_the_skill_carry_the_plugins_version(self):
+        """0.6.2 wrote reports that said 0.6.1."""
+        plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"]
+        self.assertEqual(plugin, ew.VERSION)
+        header = (ROOT / "skills" / "editwright" / "SKILL.md").read_text(encoding="utf-8").split("\n---", 1)[0]
+        self.assertIn('version: "%s"' % plugin, header)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

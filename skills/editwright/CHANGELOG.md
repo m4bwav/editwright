@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261223-1 · 2026-12-23 · `ew.py --version` and reports name the right version (0.6.3)
+- because: the script still said 0.6.1 in 0.6.2, so a report did not show which version wrote it
+- files: scripts/ew.py, tests/test_ew.py
+- A test now compares the script, the header of SKILL.md and the plugin's manifest. Nothing else changed.
+
 ### C-20261212-1 · 2026-12-12 · Fiction KB: Cron scene card, three whys, named failures (0.6.2)
 - because: book harvest (Lisa Cron, Story Genius, ch. 8-15)
 - files: kb/fiction.md (Stakes and desire)
