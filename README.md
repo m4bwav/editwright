@@ -26,6 +26,8 @@ Claude Code:
 /plugin install editwright@editwright
 ```
 
+Google Antigravity: `agy plugin install https://github.com/m4bwav/editwright`.
+
 GitHub Copilot CLI: `copilot plugin marketplace add m4bwav/editwright`, then `copilot plugin install editwright@editwright`. With `gh` 2.90 or newer: `gh skill install m4bwav/editwright editwright`.
 
 Claude Desktop and claude.ai: download `editwright.zip` from the [latest release](https://github.com/m4bwav/editwright/releases/latest), then Customize > Skills > Upload skill.
