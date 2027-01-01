@@ -133,6 +133,45 @@ ESSAY_SUGGESTIONS = """[
 ]
 """
 
+# The story after the author turned the mule into a donkey in one place: one line left behind, one dead aside, one clutter mark.
+MULE = """[
+  {
+    "level": "copy",
+    "category": "consistency",
+    "para": 7,
+    "quote": "the mule had wandered off",
+    "action": "query",
+    "problem": "P5 now says donkey; this line still says mule."
+  },
+  {
+    "level": "copy",
+    "category": "consistency",
+    "para": 7,
+    "quote": ", as mules do",
+    "action": "delete",
+    "change": {"replace": ""},
+    "problem": "The aside only worked for a mule."
+  },
+  {
+    "level": "line",
+    "category": "repetition",
+    "para": 8,
+    "quote": "very hard, ",
+    "bracket": true,
+    "problem": "Read the sentence without it."
+  },
+  {
+    "level": "copy",
+    "category": "consistency",
+    "para": 5,
+    "quote": "the mule was gone",
+    "action": "delete",
+    "change": {"replace": "the animal was gone"},
+    "problem": "A delete that carries text, to show the refusal."
+  }
+]
+"""
+
 # (label, command). The wiki shows these commands exactly as written here.
 CASES = [
     ("version", "python3 ew.py --version"),
@@ -175,8 +214,10 @@ CASES = [
     ("chunk-index", "cat works/the-salt-road/jobs/*/chunks/INDEX.md"),
     ("check", "python3 ew.py --works works check the-salt-road"),
     ("check-against", "sed 's/$/\\r/' story.md > export.txt && python3 ew.py --works works check the-salt-road --against export.txt"),
-    ("check-changed", "echo 'A new last line.' >> story.md && python3 ew.py --works works check the-salt-road"),
     ("apply-docx", "python3 ew.py --works works apply the-salt-road --accept S-001 --docx && ls works/the-salt-road/jobs/*/ | grep edited-3"),
+    ("check-changed", "echo 'A new last line.' >> story.md && python3 ew.py --works works check the-salt-road"),
+    ("apply-changed", "python3 ew.py --works works apply the-salt-road --accept S-001"),
+    ("apply-snapshot", "python3 ew.py --works works apply the-salt-road --accept S-001 --from-snapshot"),
     ("intake-essay", "python3 ew.py --works works intake essay.md --genre nonfiction --level line"),
     ("essay-suggest", "python3 ew.py --works works suggest essay essay-suggestions.json"),
     ("essay-ledger-1", "python3 ew.py --works works ledger essay --accept S-001"),
@@ -189,6 +230,13 @@ CASES = [
     ("config-works", """mkdir -p cfg && cd cfg && echo '{"works": "../works"}' > .editwright.json && python3 ../ew.py author "Test Author" | head -1"""),
     ("default-works", 'python3 ew.py author "Test Author"'),
     ("store", "find works | sort"),
+    ("show-firsts", "python3 ew.py --works works show essay --firsts"),
+    ("intake-mule", "python3 ew.py --works works intake mule.md --genre short-story --level line | head -1"),
+    ("ripple", 'python3 ew.py --works works ripple mule --before "the mule was gone" --after "the donkey was gone"'),
+    ("ripple-suggest", "python3 ew.py --works works suggest mule mule.json"),
+    ("ripple-review", "grep -n '\\[very hard' works/mule/jobs/*/review.md"),
+    ("ripple-suggestions", "cat works/mule/jobs/*/suggestions.md"),
+    ("ripple-ledger", "python3 ew.py --works works ledger mule --accept S-002,S-003"),
 ]
 
 
@@ -205,7 +253,8 @@ def main():
     shutil.rmtree(DEMO, ignore_errors=True)
     os.makedirs(DEMO + "/home")
     for name, text in (("story.md", STORY), ("essay.md", ESSAY), ("suggestions.json", SUGGESTIONS), ("bad.json", BAD),
-                       ("essay-suggestions.json", ESSAY_SUGGESTIONS)):
+                       ("essay-suggestions.json", ESSAY_SUGGESTIONS), ("mule.md", STORY),
+                       ("mule.json", MULE)):
         with open(os.path.join(DEMO, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
     shutil.copy(ew, DEMO + "/ew.py")
