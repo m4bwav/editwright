@@ -70,4 +70,10 @@ New in 0.1.1, documented on Suggestion-Format and FAQ: two suggest faults (resub
 
 wikiwright lesson: `diffout` splits on `## ` headings inside output, not on `=== label` case markers (m4bwav/wikiwright issue #10).
 
+## 0.6.3 update (2027-01-01)
+
+The verify script was rerun in WSL against an unpacked copy of tag v0.6.3; output in [2027-01-01-wiki-verify.out.txt](2027-01-01-wiki-verify.out.txt). It gained cases for `ripple`, `show --firsts` and `apply` on a changed source, and `apply-docx` now runs before the case that changes the source, because `apply` refuses after that. Other outputs that moved: `intake` (two more lines), `stats` (five more lines), the size budget (YELLOW: kb/fiction.md).
+
+Both `suggest` faults of the 0.1.1 section are still there in 0.6.3.
+
 Related: see also [../HANDOFF.md](../HANDOFF.md), [../log.md](../log.md).

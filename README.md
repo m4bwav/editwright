@@ -36,19 +36,21 @@ It needs [Python 3.9 or newer](https://github.com/m4bwav/editwright/wiki/Install
 
 ## Use
 
-Ask in your own words: "edit my short story ./story.md", "give me an editorial letter for chapter 3", "proofread this essay", "coverage on my script", then "apply S-003 and S-007". The agent runs the `ew.py` command-line tool for everything that is counting or bookkeeping and keeps the judgment for itself:
+Ask in your own words: "edit my short story ./story.md", "give me an editorial letter for chapter 3", "proofread this essay", "coverage on my script", "beta read this", "I moved the story from June to October, what did I miss?", then "apply S-003 and S-007". The agent runs the `ew.py` command-line tool for everything that is counting or bookkeeping and keeps the judgment for itself:
 
 | Command | What it does |
 |---|---|
 | `ew.py intake FILE --genre short-story --level full --author "Name"` | snapshot and hash the source; write `clean.md` (encoding, whitespace, quotes, dashes, paragraph breaks; never a word) and `cleanup-log.md` |
 | `ew.py show JOB --para 10-20` | numbered paragraphs, the anchors suggestions use |
-| `ew.py stats JOB` | sentence-length spread, close repeats, -ly adverbs, filter and crutch words, dialogue share (counts, not verdicts) |
+| `ew.py ripple JOB --before "..." --after "..."` | after you changed one fact, the paragraphs that may still state the old one |
+| `ew.py stats JOB` | sentence-length spread, close repeats, -ly adverbs, filter and crutch words, dialogue share; for nonfiction also heavy nouns, long lists and paragraphs with no link back (counts, not verdicts) |
 | `ew.py chunk JOB` | split a long manuscript into chunks of whole paragraphs |
 | `ew.py suggest JOB file.json` | validate suggestions (every quote must be found verbatim) and write `suggestions.md`, `review.md` (CriticMarkup) and the ledger |
 | `ew.py export JOB` | `review.docx` with tracked changes and comments for Word or Google Docs |
-| `ew.py apply JOB --accept S-001,S-004` | apply only those IDs to a new file, refusing unknown IDs, overlaps and AI-written words over the limit |
+| `ew.py apply JOB --accept S-001,S-004` | apply only those IDs to a new file, refusing unknown IDs, overlaps, AI-written words over the limit and a source that changed since intake |
 | `ew.py feedback JOB --accepted ... --rejected ...` | learn which kinds of suggestion this author takes |
 | `ew.py check JOB` | confirm the source never changed |
+| `ew.py ledger JOB`, `render JOB`, `status JOB`, `author "Name"` | the word count of a set of IDs, the files written again, a summary of the job, what this author likes |
 | `ew.py override JOB --reason "..."` | turn human-authored mode off for one job, only when you say so plainly |
 
 ## Works with
@@ -58,7 +60,7 @@ Ask in your own words: "edit my short story ./story.md", "give me an editorial l
 - **[grindwright](https://github.com/m4bwav/grindwright)**: grindwright's `writing` lane uses editwright for edit passes on long projects.
 - **[askwright](https://github.com/m4bwav/askwright)**: when there are many suggestions to accept or reject, askwright can lay them out as decisions on one page.
 
-The wiki's [Works with](https://github.com/m4bwav/editwright/wiki/Works-with) page describes each pairing in more detail.
+Every command with a real run and its output is in the [wiki](https://github.com/m4bwav/editwright/wiki/Commands). The wiki's [Works with](https://github.com/m4bwav/editwright/wiki/Works-with) page describes each pairing in more detail.
 
 ## Privacy
 
