@@ -45,17 +45,17 @@ An agent or slush reader looks for a reason to stop, in a fixed order, and the p
 
 The book also tells agents to go by signs that can be counted. We counted them.
 
-The first 1,250 words of 160 stories from two fantasy and science fiction magazines, beside 320 amateur ones from two open writing sites:
+The first 1,250 words of 160 stories from two fantasy and science fiction magazines and 239 from two literary ones, beside 320 amateur ones from two open writing sites:
 
-| Sign | Magazine | Amateur |
-|---|---|---|
-| A question mark in the narration | 59% | 50 to 57% |
-| A bracket in the narration | 28% | 18 to 28% |
-| Different names, median | 14 | 10 to 11 |
-| Opens with speech | 4% | 12 to 18% |
-| Over 14 -ly adverbs per 1,000 words | 9% | 34 to 47% |
+| Sign | Fantasy, SF | Literary | Amateur |
+|---|---|---|---|
+| A question mark in the narration | 59% | 64% | 50 to 57% |
+| A bracket in the narration | 28% | 27% | 18 to 28% |
+| Different names, median | 14 | 21 | 10 to 11 |
+| Opens with speech | 4% | 6% | 12 to 18% |
+| Over 16 -ly adverbs per 1,000 words | 1% | 10% | 18 to 31% |
 
-Only the last two set them apart. The magazines had as many adjectives as the amateurs, or more. On the site with votes, adverbs did not go with fewer votes: they mark unedited prose, not a story nobody wants. Other genres were not counted.
+Only the last two set them apart. Even so, one good literary opening in ten is over the adverb range. The fantasy magazines had as many adjectives as the amateurs, or more. On the site with votes, adverbs did not go with fewer votes: they mark unedited prose, not a story nobody wants. Crime, romance and novels were not counted.
 
 So never raise a question mark, a bracket, an adjective or a crowd of names as a fault by itself. Say what it does to this page, or leave it.
 

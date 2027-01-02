@@ -442,10 +442,20 @@ class TestJob(Base):
         self.assertTrue(ew.opening_lists(["CHAPTER ONE", "The Long Way", "“No,” he said."])["opens_with_speech"])  # a title is no opening
         self.assertFalse(ew.opening_lists(["Night.", "“No,” he said."])["opens_with_speech"])
         self.assertEqual(ew.opening_lists(["The family only came early."])["ly_per_1000"], 0.0)
+        for first in ("1.", "IV.", "**The Long Way.**", 'The Man Who Said "No" Twice', "Night Shift\nby A. Writer"):
+            self.assertTrue(ew.opening_lists([first, "“No,” he said."])["opens_with_speech"], first)
+        for first in ("«No», he said.", "„No“, he said.", "— No, he said.", "'No,' he said."):
+            self.assertTrue(ew.opening_lists([first])["opens_with_speech"], first)
+        self.assertFalse(ew.opening_lists(["'Twas the night before, and nobody in the house slept."])["opens_with_speech"])
+
+    def test_names_and_adjectives_in_ly_are_no_adverbs(self):
+        paras = ["Emily left.", "Then Emily saw a deadly butterfly.", "Suddenly, Emily ran quickly."]
+        self.assertEqual(ew.opening_lists(paras)["ly_per_1000"], round(2000.0 / 12, 1))
+        self.assertEqual(ew.text_stats("\n\n".join(paras))["ly_adverbs"]["count"], 2)
 
     def test_opening_line_is_printed_for_a_real_opening_only(self):
-        for text, want in (("He ran quickly home. " * 200, "-ly adverbs 250.0 per 1000 (published openings 3 to 14), above; opens with speech: no"),
-                           ("He ran home again. " * 200, "-ly adverbs 0.0 per 1000 (published openings 3 to 14); opens with speech: no"),
+        for text, want in (("He ran quickly home. " * 200, "-ly adverbs 250.0 per 1000 (published openings 3 to 16), above; opens with speech: no"),
+                           ("He ran home again. " * 200, "-ly adverbs 0.0 per 1000 (published openings 3 to 16); opens with speech: no"),
                            ("He ran quickly home. " * 20, None)):
             f = self.tmp / "opening.md"
             f.write_text(text, encoding="utf-8")

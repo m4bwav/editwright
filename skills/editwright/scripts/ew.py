@@ -64,7 +64,11 @@ FILTER_WORDS = ["saw", "see", "sees", "seeing", "heard", "hear", "hears", "felt"
 CRUTCH_WORDS = ["very", "really", "just", "suddenly", "quite", "rather", "somehow", "almost", "nearly", "simply",
                 "actually", "basically", "literally", "that", "then", "began", "started"]
 LY_EXCEPT = set("""only family early reply apply supply july italy fly holy ugly belly jelly bully lily rely ally
-silly hilly chilly daily lonely lovely friendly likely ugly costly elderly curly surly folly melancholy""".split())
+silly hilly chilly daily lonely lovely friendly likely ugly costly elderly curly surly folly melancholy
+unlikely unfriendly deadly ghastly ghostly earthly unearthly heavenly godly saintly sickly lively homely comely stately
+lowly unruly cowardly scholarly worldly burly gnarly oily wobbly bubbly prickly woolly wrinkly tingly bristly crumbly grizzly
+smelly shapely motherly fatherly brotherly sisterly disorderly holly jolly assembly anomaly monopoly butterfly dragonfly firefly
+gully tally rally dolly doily imply comply multiply""".split())
 TAG_VERBS = set("""said says asked asks replied whispered shouted yelled muttered murmured snapped hissed growled
 exclaimed cried called answered added continued sighed laughed breathed barked snarled gasped""".split())
 # Named feelings in narration (Browne & King ch. 1; Hemingway on Writing ch. 5): a look-list, never a verdict.
@@ -914,7 +918,8 @@ def text_stats(text, top=12):
             near[w] += 1
             near_where.setdefault(w, set()).add(i)
         last[w] = pos
-    ly = [(i, w) for i, w in lw if w.endswith("ly") and len(w) > 4 and w not in LY_EXCEPT]
+    ly_names = names_in_ly(body)
+    ly = [(i, w) for i, w in lw if is_ly(w, ly_names)]
     filt = [(i, w) for i, w in lw if w in FILTER_WORDS]
     crutch = collections.Counter(w for _, w in lw if w in CRUTCH_WORDS)
     dialogue_chars = sum(len(m) for m in re.findall(r"“[^”]*”|\"[^\"\n]*\"", "\n".join(body)))
@@ -967,23 +972,38 @@ def text_stats(text, top=12):
 
 
 OPENING_WORDS = 1250  # five double-spaced pages
-PUBLISHED_LY = (3, 14)  # -ly adverbs per 1000 in the middle 80% of published openings (R-20270101-1)
+PUBLISHED_LY = (3, 16)  # -ly adverbs per 1000 in the middle 80% of published openings (R-20270101-1)
+
+
+def names_in_ly(paras):
+    """Emily, Kelly, Sully: a word in -ly with a capital in the middle of a sentence is a name, not an adverb."""
+    return {norm_word(w) for p in paras for w in re.findall(r"(?<=[^\W_][ ,;])\s?([A-Z][a-z]+ly)\b", p)}
+
+
+def is_ly(w, names=()):
+    return w.endswith("ly") and len(w) > 4 and w not in LY_EXCEPT and w not in names
+
+
+def is_title(p, ws):
+    """A chapter number, a title or a byline above the first line of the story."""
+    p = p.strip()
+    return len(ws) <= 8 and bool(re.match(r"\*\*.*\*\*$|(?:\d+|[IVXLC]+)\.?$", p) or not re.search(r"[.!?…”\"»“*_]$", p))
 
 
 def opening_lists(paras):
     """The first five pages as a stranger reads them (Lukeman, The First Five Pages): only the signs that set published
     openings apart from amateur ones in our count. Headings and scene marks are skipped."""
-    left, ly, n, first = OPENING_WORDS, 0, 0, None
+    left, ly, n, first, names = OPENING_WORDS, 0, 0, None, names_in_ly(paras)
     for p in paras:
         ws = words(p)
         if p.startswith("#") or p == "* * *" or not ws:
             continue
-        if first is None and (len(ws) > 8 or re.search(r"[.!?…”\"*_]$", p.rstrip())):  # not a chapter title
-            first = bool(re.match(r"[“‘\"]", p.lstrip("*_ ")))
+        if first is None and not is_title(p, ws):
+            first = bool(re.match(r"[“‘\"'«„—](?!T(?:is|was)\b)", p.lstrip("*_ ")))
         ws = ws[:left]
         left -= len(ws)
         n += len(ws)
-        ly += sum(1 for w in map(norm_word, ws) if w.endswith("ly") and len(w) > 4 and w not in LY_EXCEPT)
+        ly += sum(1 for w in map(norm_word, ws) if is_ly(w, names))
         if not left:
             break
     return {"words": n, "ly_per_1000": round(1000.0 * ly / (n or 1), 1), "opens_with_speech": bool(first)}
