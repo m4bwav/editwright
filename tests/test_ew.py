@@ -427,6 +427,27 @@ class TestJob(Base):
         self.assertEqual(ew.look_lists(["One paragraph."])["ing_as_openers"]["count"], 0)
         self.assertNotIn("chapter_words", ew.look_lists(["# A", "x", "# B", "y"]))
 
+    def test_stock_gestures_are_counted_in_narration_only(self):
+        for line, want in (("He nodded and shrugged.", 2), ("“I nodded,” she said.", 0), ("# He nodded", 0), ("Her heart was pounding.", 1),
+                           ("She took a deep breath.", 1), ("Seen at a glance, it was fine.", 0), ("He ran his hands through the grey fur.", 0),
+                           ("He ran a hand through his wet hair.", 1), ("She bit her lower lip.", 1), ("His brow furrowed.", 1),
+                           ("He shook his head.", 1), ("He shook the rug.", 0), ("She rolled her eyes.", 1), ("He gulped.", 1),
+                           ("His jaw clenched.", 1), ("She glanced up.", 1), ("He swallowed hard.", 1), ("He swallowed the pill.", 0), ("He clenched his fists.", 1), ("She raised an eyebrow.", 1), ("The heart of the city.", 0),
+                           ("He let out a long breath.", 1), ("The bus nodded off the map of the region.", 1), ("", 0)):
+            self.assertEqual(ew.stock_gestures([line])["count"], want, line)
+        got = ew.stock_gestures(["Rain.", "He sighed.", "* * *", "She sighed and smiled."])
+        self.assertEqual((got["paras"], got["top"][0]), ([2, 4], ("sigh", 2)))
+
+    def test_stock_gesture_line_gives_a_rate_for_a_real_text_only(self):
+        for text, want in (("The rain fell on the long road home. " * 100 + "He nodded.", "stock gestures in narration: 1, 1.2 per 1000 (fiction; usual in published short stories): nod 1 P1"),
+                           ("The rain fell on the road and he nodded. " * 100, "97 in 100 published short stories stay at 5 or less"),
+                           ("He nodded.", "stock gestures in narration: 1: nod 1 P1")):
+            f = self.tmp / "gest.md"
+            f.write_text(text, encoding="utf-8")
+            code, out = run("stats", str(f))
+            self.assertEqual(code, 0)
+            self.assertIn(want, out)
+
     def test_opening_counts_the_first_five_pages_only(self):
         calm = "He walked home and sat down. " * 50  # 300 words
         op = ew.opening_lists(["# One", "* * *", "“Softly,” she said quietly.", calm, calm, calm, calm, "x " * 50, "slowly " * 100])

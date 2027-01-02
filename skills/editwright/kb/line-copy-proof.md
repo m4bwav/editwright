@@ -1,7 +1,7 @@
 ---
 title: Line, copy and proof passes
 kind: kb
-checked: 2026-11-04
+checked: 2027-01-02
 summary: Read when running a line, copy or proof pass, reading ew.py stats counts, or deciding how many suggestions to deliver.
 ---
 # Line, copy and proof passes
@@ -57,6 +57,7 @@ Counts are prompts to look, never verdicts. A count names where to read; the fin
 - Close repeats: check each against intent. An echo can be deliberate (Le Guin's crowding); accidental repetition is the target (Browne & King, "once is usually enough").
 - -ly adverbs and dialogue tags: look hardest at adverbs on tags and at ornate tags (Browne & King). A plain count is the simple-rule approach writers criticise in AutoCrit; for the first pages of fiction there is a published range ([opening.md](opening.md)).
 - Filter words, crutch words, was+ing: treat as places to read, like ProWritingAid's narrow named reports. Nothing in the research sets a threshold for them.
+- Stock gestures (nods, sighs, smiles, pounding hearts) in narration: over 5 per 1,000 words is rare in published short stories (25 of 805; crime 13 of 173) and common in amateur ones (66 of 320). Below that they hardly differ; which ones to raise is `stock-beat` in [story-checks.md](story-checks.md). Not counted: novels, romance, scripts. Speech in single quotation marks or after a dash reads as narration.
 - The `look` block points to [story-checks.md](story-checks.md); the `clarity` and `structure` lines to [clarity.md](clarity.md) and [structure.md](structure.md).
 - Set the genre first (AutoCrit lesson); what counts as a problem depends on it.
 - Check the style sheet's "author style, keep" entries before flagging. Fragments, odd punctuation and long sentences are often deliberate.

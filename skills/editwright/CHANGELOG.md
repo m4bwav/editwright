@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20270102-1 · 2027-01-02 · `stats` counts stock gestures, with what published stories have (0.8.0)
+- because: R-20270102-1 (Francine Prose, Reading Like a Writer); the check `stock-beat` had no count to start from, as `stated-emotion` has
+- files: scripts/ew.py (`STOCK_GESTURES`, `stock_gestures`, `stats`), tests/test_ew.py, kb/story-checks.md, kb/line-copy-proof.md, kb/fiction.md (two questions: who is told the story, and talk that only carries plot), README.md, version fields
+- One more line from `stats`: nods, shrugs, sighs, smiles, pounding hearts and the like in narration, per 1,000 words, with the paragraphs. Two longer wordings of `stock-beat` were tried on two local models and dropped: one model then raised more of the gestures that should stay.
+
 ### C-20270101-1 · 2027-01-01 · A page for the opening pages, and a published range for adverbs in `stats` (0.7.0)
 - because: R-20270101-1 (Noah Lukeman, The First Five Pages); the kb had five lines on openings and no order to read them in
 - files: kb/opening.md (new), kb/INDEX.md, kb/fiction.md, kb/short-story.md, kb/line-copy-proof.md, SKILL.md (pointer), scripts/ew.py (`opening_lists`, `stats`), tests/test_ew.py

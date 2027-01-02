@@ -1,7 +1,7 @@
 ---
 title: Named story checks
 kind: kb
-checked: 2026-11-19
+checked: 2027-01-02
 summary: Read during a fiction developmental or line pass for named checks (twist in summary, head-hop, POV leak, stated emotion, -ing simultaneity and more) and what a cut must keep.
 ---
 # Named story checks
@@ -37,7 +37,7 @@ Use Truby's seven steps for short work; never score a story against his 22.
 - `ing-simultaneity`: an -ing or "as" clause joins actions that cannot overlap ("Disappearing into the tent, I changed"). Start from "-ing/as openers"; most hits are fine. Options: two verbs joined by "and", or two sentences. (Browne & King ch. 11)
 - `impossible-tag`: a tag verb that cannot make speech (grimaced, smiled, chuckled a sentence). (Browne & King ch. 5)
 - `name-switch`: one character called by two names in one scene. (Browne & King ch. 5)
-- `stock-beat`: a beat on every line, or stock beats (window, cigarette, eyes, hands). Ask for one this character alone would do. (Browne & King ch. 8)
+- `stock-beat`: a beat on every line, or stock beats (window, cigarette, eyes, hands). Ask for one this character alone would do. Start from `EW stats` "stock gestures"; a single nod or smile is no fault, published stories have them too ([line-copy-proof.md](line-copy-proof.md)). (Browne & King ch. 8; Prose ch. 9)
 - `one-plus-one`: the same effect made twice in a passage; the weaker can go. (Browne & King ch. 10)
 - `emphasis-crutch`: italics or exclamation marks for emphasis in narration ("! in narration" in stats). (Browne & King ch. 11)
 - `climax-metaphor`: a showpiece figure at the key moment pulls the eye off it. (Browne & King ch. 11)
