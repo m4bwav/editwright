@@ -17,14 +17,6 @@ After Kathleen T. Horning, *From Cover to Cover* (2nd ed.), ch. 5 and 6: book ru
 
 Say the kind in the letter. Ask for the age when the author has not given it.
 
-## What not to raise
-In these books the following is the craft. Leave it alone unless it fails when read aloud:
-- a line, question or sentence frame that comes back. It lets a child join in and makes the next new thing safe;
-- short sentences, plain words, "said" every time;
-- no inner life and little description. In a picture book the picture holds it. Ask what the picture shows before asking for more words.
-
-So do not turn the repeats that `EW stats` lists into suggestions.
-
 ## Counts
 `EW stats FILE --young` counts page by page. Run it on the author's own file (it only reads), or on a job taken in with `--keep-lines`: plain intake joins short lines. It knows lines such as `Page 3`, `Spread 2`, `[page turn]` or `---`, and leaves notes to the artist in square brackets out.
 
@@ -46,7 +38,6 @@ Commas are not a sign of their own. On 3,543 passages ranked by teachers, commas
 - Does something wait behind the page turn: an answer, a surprise, the other half of a sentence?
 - Which page is so long that a child wants to turn early? Look at the fullest page in the counts.
 - Do words and picture each tell a part? Ask the author what the picture shows before you call a gap a fault.
-- After two or three repeats, does one break the pattern?
 
 ## Easy reader: questions
 - Are place and people clear in the first two pages, in the easiest words of the book?
@@ -58,5 +49,12 @@ Commas are not a sign of their own. On 3,543 passages ranked by teachers, commas
 - Can each chapter be told in one short sentence? If not, it holds two episodes.
 - Is every jump in time or place between chapters, and does the first line say so ("The next morning...")? A jump inside a chapter loses this reader.
 - Two or three main characters. Who could go?
+
+## Last step, after the notes are written: strike
+Go through your notes again one by one, as a step of its own. Delete each note that calls a repeat a fault: it asks to vary, reword, replace or cut a line or frame that comes back, or offers another word for a repeated one. A child joins in on that line, and it makes the next new thing safe. Every other note stays.
+
+Short sentences, plain words and "said" every time are the craft too. Where feeling or description seems to be missing, ask the author what the picture on that page shows.
+
+`EW stats` without `--young` lists the repeats of such a book. They are not findings.
 
 Related: [levels.md](levels.md), [fiction.md](fiction.md), [line-copy-proof.md](line-copy-proof.md)

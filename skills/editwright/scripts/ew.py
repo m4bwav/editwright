@@ -1244,7 +1244,7 @@ def print_young(y):
     print("words of 8 letters or more, names left out: %s%%%s" % (lw["percent"], "".join("; %s page %s" % (k, ",".join(map(str, sorted(set(v))[:5]))) for k, v in list(lw["where"].items())[:12])))
     print("African Storybook's levels, words a page / a sentence: " + ", ".join("%s %.0f / %.0f" % g for g in YOUNG_GROUPS))
     print("nearest: %s by words a page (another publisher's levels hold two to four times as many), %s by sentence length" % (wp["nearest"], ws["nearest"]))
-    print("(counts only; repeats, short sentences and plain words are the craft in these books: kb/young-readers.md)")
+    print("(counts only; how to judge such a book: kb/young-readers.md)")
 
 
 def cmd_stats(a):
