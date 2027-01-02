@@ -11,7 +11,7 @@ An agent or slush reader looks for a reason to stop, in a fixed order, and the p
 ## How to read them
 
 1. Take the first 1,250 words (five double-spaced pages). Read down the steps below and stop at the first thing that would end a stranger's reading. Name that one first, with its quote.
-2. Then read on. Most finished openings have one thing to raise or none: for each finding, say at which sentence a stranger would put the page down. No such sentence, no finding. Never more than three.
+2. Then read on. Three findings in all is the ceiling, not a quota, and the four groups below do not each need one: most finished openings have one thing to raise or none. For each finding, say at which sentence a stranger would put the page down. No such sentence, no finding.
 3. Before you say what the whole book is like, read one page from the middle and one near the end. One bad page can be chance; the same fault in all three is the finding. (Lukeman, introduction)
 
 ## In the order they are noticed
