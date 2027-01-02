@@ -7,7 +7,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 ### C-20270102-2 · 2027-01-02 · A page for picture books and early readers, and `stats --young` (0.9.0)
 - because: R-20270102-2 (Kathleen T. Horning, From Cover to Cover); the kb judged every story by adult measures, and `stats` lists as repeats what a picture book is built on
 - files: kb/young-readers.md (new), kb/INDEX.md, SKILL.md (pointer), scripts/ew.py (`young_pages`, `young_stats`, `stats --young`), tests/test_ew.py, README.md, version fields
-- `stats --young` finds the pages (`Page 3`, `Spread 2`, `[page turn]`, `---`), leaves notes to the artist out, and prints words a page, sentences over ten words and words of eight letters or more with their pages, beside the middle values of 2,354 levelled storybooks.
+- `stats --young` finds the pages (`Page 3`, `Pg. 4`, `Spread 2 (pages 4-5)`, `[page turn]`, `---`), names them by the manuscript's own numbers, leaves notes to the artist out (in brackets, or a line `*Illustration: ...*`), names other labelled lines it counted, and prints words a page, sentences over ten words and words of eight letters or more with their pages, beside the middle values of 2,354 levelled storybooks.
 
 ### C-20270102-1 · 2027-01-02 · `stats` counts stock gestures, with what published stories have (0.8.0)
 - because: R-20270102-1 (Francine Prose, Reading Like a Writer); the check `stock-beat` had no count to start from, as `stated-emotion` has

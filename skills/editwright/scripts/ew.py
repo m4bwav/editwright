@@ -1167,13 +1167,16 @@ YOUNG_GROUPS = (("first words", 7.9, 6.2), ("first sentences", 13.1, 7.6), ("fir
                 ("longer paragraphs", 37.9, 10.0), ("read aloud", 54.7, 10.9))
 _NUM = r"\d{1,3}(?:\s*(?:-|–|—|/|&|to|and)\s*\d{1,3})?"
 _NUMW = (r"(?:%s|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|(?:twen|thir)ty(?:[- ][a-z]+)?)" % _NUM)
-PAGE_MARK_RE = re.compile(r"^[#*_\s]*[\[(]?\s*(?:(?:pages?|pp?\.?|spreads?)\s*%s(?=\W*$|\s*[:.)\]*_–—-]|\t)|page (?:turn|break)(?=\W*$))[\s:.)\]*_–—-]*(.*)$"
-                          r"|^\s*%s\s*[.:)]?\s*$" % (_NUMW, _NUM), re.I)
-ART_NOTE_RE = re.compile(r"\[[^\]]*\]|\((?:art|illo|illus|illustration|picture|image)\b[^)]*\)|^\s*(?:art|illo|illus|illustration|picture)(?: notes?)?\s*:.*$", re.I | re.M)
+_ASIDE = r"(?:\s*\([^)\n]*\)(?=\W*$|[\s*_]*[:–—-]))?"  # "Page 4 (spread 1, left)"
+PAGE_MARK_RE = re.compile(r"^(?P<lead>\s{0,9}#{1,6}\W{0,9}|[>#*_=\s]{0,20})[\[(]?\s*(?:(?P<kind>pages?|pgs?\.?|pp?\.?|spreads?)\s*(?P<num>%s)%s(?=\W*$|\s*[:.)\]*_=–—-]|\t)|page (?:turn|break)(?=\W*$))[\s:.)\]*_=–—-]*(?P<tail>.*)$"
+                          r"|^\s*(?P<bare>%s)\s*[.:)]?\s*$" % (_NUMW, _ASIDE, _NUM), re.I)
+_ART = r"(?:art|illo|illus|illustrations?|illustrator|pictures?|images?|visuals?)"
+ART_NOTE_RE = re.compile(r"\[[^\]]*\]|\(%s\b[^)]*\)|^[ \t>*_-]{0,20}%s(?: [a-z]+)?[*_]*[ \t]{0,3}:.*$" % (_ART, _ART), re.I | re.M)
+LABEL_RE = re.compile(r"^[ \t>-]{0,20}\*\*([A-Z][\w &/’'-]{1,40}?)(?:\*\*\s*:|:\s*\*\*)", re.M)
 
 
 def young_pages(text):
-    """(pages, how they were found, words before the first mark). A page is a list of lines; notes to the artist are not read out."""
+    """(pages, their names, how they were found, words before the first mark). A page is a text; its name is the manuscript's own number. Notes to the artist are not read out."""
     lines = text.replace("\f", "\n* * *\n").split("\n")
     marks = [PAGE_MARK_RE.match(ln) for ln in lines]
     if sum(1 for m in marks if m) >= 3:
@@ -1181,40 +1184,48 @@ def young_pages(text):
     elif sum(1 for ln in lines if SCENE_BREAK_RE.match(ln)) >= 3:
         how, hit = "break lines", lambda i: SCENE_BREAK_RE.match(lines[i])
     else:
-        return [p for p in paragraphs(ART_NOTE_RE.sub(" ", text)) if not p.startswith("#") and words(p)], "paragraphs", 0
-    pages, cur = [], []
-    for i, ln in enumerate(lines):
-        m = hit(i)
-        if m:
-            pages.append("\n".join(cur))
-            cur = [m.group(1)] if how == "page marks" and m.group(1) else []
-        else:
+        pages = [p for p in paragraphs(ART_NOTE_RE.sub(" ", text)) if not p.startswith("#") and words(p)]
+        return pages, ["page %d" % i for i in range(1, len(pages) + 1)], "paragraphs", 0
+    pages, names, cur, name = [], [], [], None
+    for i, ln in enumerate(lines + [None]):
+        m = ln is None or hit(i)
+        if not m:
             cur.append(ln)
-    pages.append("\n".join(cur))
-    pages = [ART_NOTE_RE.sub(" ", x) for x in pages]
+            continue
+        pages.append(ART_NOTE_RE.sub(" ", "\n".join(cur)))
+        names.append(name)
+        cur, name = [], None
+        if ln is not None and how == "page marks":
+            num = m.group("num") or m.group("bare")
+            name = num and ("spread " if (m.group("kind") or "").lower().startswith("spread") else "page ") + " ".join(num.lower().split())
+            if m.group("tail") and "#" not in m.group("lead"):  # after a heading's number stands its title, not the story
+                cur = [m.group("tail")]
     front = 0
     first = next((ln for i, ln in enumerate(lines) if hit(i)), "")
     if how == "page marks" and not re.search(r"page (?:turn|break)", first, re.I):  # title and byline stand before page 1
         front = len(words(pages.pop(0)))
+        names.pop(0)
     elif not words(pages[0]):
         pages.pop(0)
+        names.pop(0)
     while pages and not words(pages[-1]):
         pages.pop()
-    return pages, how, front
+        names.pop()
+    return pages, [n or "page %d" % i for i, n in enumerate(names, 1)], how, front
 
 
 def young_stats(text):
-    pages, how, front = young_pages(text)
+    pages, at, how, front = young_pages(text)
     per = [len(words(p)) for p in pages]
     told = [n for n in per if n]
     if not told:
         return None
     sents, names, longw = [], set(), {}
-    for i, p in enumerate(pages, 1):
+    for i, p in zip(at, pages):
         p = re.sub(r"^#+ ", "", p, flags=re.M)
         names |= {re.sub(r"['’]s$", "", norm_word(w)) for w in re.findall(r"(?<=[a-z,;] )[A-Z]\w+", " ".join(p.split()))}
         sents += [(i, len(words(s)), s) for s in sentences(" ".join(p.split()))]
-    for i, p in enumerate(pages, 1):
+    for i, p in zip(at, pages):
         for w in words(p):
             k = re.sub(r"['’]s$", "", norm_word(w))
             if sum(c.isalpha() for c in k) >= 8 and k not in names:
@@ -1223,8 +1234,9 @@ def young_stats(text):
     lens = [n for _, n, _ in sents]
     near = lambda v, col: min(YOUNG_GROUPS, key=lambda g: abs(math.log(v / g[col])))[0]
     over = [(i, n, s) for i, n, s in sents if n > 10]
-    return {"pages": len(pages), "pages_from": how, "pages_without_words": len(pages) - len(told), "words_before_page_1": front, "words": sum(told),
-            "words_per_page": {"mean": round(mean, 1), "max": max(per), "max_page": per.index(max(per)) + 1, "each": per, "nearest": near(mean, 1)},
+    labels = collections.Counter(LABEL_RE.findall("\n".join(pages)))
+    return {"pages": len(pages), "pages_from": how, "spreads": sum(1 for n in at if n.startswith("spread")), "labels_counted": {k: n for k, n in labels.most_common() if n >= 3}, "pages_without_words": len(pages) - len(told), "words_before_page_1": front, "words": sum(told),
+            "words_per_page": {"mean": round(mean, 1), "max": max(per), "max_page": at[per.index(max(per))], "each": per, "nearest": near(mean, 1)},
             "words_per_sentence": {"mean": round(statistics.mean(lens), 1), "nearest": near(statistics.mean(lens), 2)},
             "sentences": len(lens), "sentences_over_10": [{"page": i, "words": n, "start": " ".join(s.split())[:60]} for i, n, s in over],
             "long_words": {"percent": round(100.0 * sum(map(len, longw.values())) / sum(told), 1), "where": {k: v for k, v in sorted(longw.items(), key=lambda kv: -len(kv[1]))}}}
@@ -1237,11 +1249,15 @@ def print_young(y):
            "paragraphs": " (NO page marks found: every paragraph is taken as a page; mark them with lines like 'Page 1')"}[y["pages_from"]]))
     if y["words_before_page_1"]:
         print("left out before the first page mark: %d words" % y["words_before_page_1"])
-    print("words a page: %s on average, most %d (page %d); each: %s" % (wp["mean"], wp["max"], wp["max_page"], " ".join(map(str, wp["each"][:60]))))
+    if y["spreads"]:
+        print("%d of these are spreads, each counted as one page" % y["spreads"])
+    if y["labels_counted"]:
+        print("lines with a label are in the counts: %s; if they are notes, take them out first" % ", ".join("%s (%d)" % kv for kv in list(y["labels_counted"].items())[:8]))
+    print("words a page: %s on average, most %d (%s); each: %s" % (wp["mean"], wp["max"], wp["max_page"], " ".join(map(str, wp["each"][:60]))))
     print("words a sentence: %s on average; over 10 words: %d of %d%s" % (ws["mean"], len(y["sentences_over_10"]), y["sentences"],
-          "".join("; page %d (%d) %s..." % (x["page"], x["words"], x["start"][:40]) for x in y["sentences_over_10"][:6])))
+          "".join("; %s (%d) %s..." % (x["page"], x["words"], x["start"][:40]) for x in y["sentences_over_10"][:6])))
     lw = y["long_words"]
-    print("words of 8 letters or more, names left out: %s%%%s" % (lw["percent"], "".join("; %s page %s" % (k, ",".join(map(str, sorted(set(v))[:5]))) for k, v in list(lw["where"].items())[:12])))
+    print("words of 8 letters or more, names left out: %s%%%s" % (lw["percent"], "".join("; %s %s" % (k, ", ".join(list(dict.fromkeys(v))[:5])) for k, v in list(lw["where"].items())[:12])))
     print("African Storybook's levels, words a page / a sentence: " + ", ".join("%s %.0f / %.0f" % g for g in YOUNG_GROUPS))
     print("nearest: %s by words a page (another publisher's levels hold two to four times as many), %s by sentence length" % (wp["nearest"], ws["nearest"]))
     print("(counts only; how to judge such a book: kb/young-readers.md)")

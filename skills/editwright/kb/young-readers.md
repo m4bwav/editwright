@@ -18,7 +18,7 @@ After Kathleen T. Horning, *From Cover to Cover* (2nd ed.), ch. 5 and 6: book ru
 Say the kind in the letter. Ask for the age when the author has not given it.
 
 ## Counts
-`EW stats FILE --young` counts page by page. Run it on the author's own file (it only reads), or on a job taken in with `--keep-lines`: plain intake joins short lines. It knows lines such as `Page 3`, `Spread 2`, `[page turn]` or `---`, and leaves notes to the artist in square brackets out.
+`EW stats FILE --young` counts page by page. Run it on the author's own file (it only reads), or on a job taken in with `--keep-lines`: plain intake joins short lines. It knows lines such as `Page 3`, `Spread 2`, `[page turn]` or `---`, and leaves notes to the artist out: text in square brackets, and lines that begin with a label such as `Illustration:` or `Art note:`. It prints other labels it met (`Mood:`, `Word count:`); take such lines out of a copy before you trust the numbers. A spread counts as one page.
 
 Middle values by the level the publisher gave:
 | | 1 | 2 | 3 | 4 | 5 |

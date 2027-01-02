@@ -453,9 +453,9 @@ class TestJob(Base):
                  "**Page 5**\nArt: night\nFrog hops to the helicopter with Milo and with Benjamina and with Benjamina’s black dog.\n")
         y = ew.young_stats(story)
         self.assertEqual((y["pages"], y["pages_from"], y["words_per_page"]["each"], y["words_before_page_1"]), (4, "page marks", [2, 0, 4, 15], 4))
-        self.assertEqual(y["long_words"]["where"], {"helicopter": [4]})  # Benjamina is a name
-        self.assertEqual([(x["page"], x["words"]) for x in y["sentences_over_10"]], [(4, 15)])
-        self.assertEqual((y["pages_without_words"], y["words_per_page"]["max_page"], y["words_per_page"]["mean"]), (1, 4, 7.0))  # 21 words on 3 pages
+        self.assertEqual(y["long_words"]["where"], {"helicopter": ["page 5"]})  # Benjamina is a name
+        self.assertEqual([(x["page"], x["words"]) for x in y["sentences_over_10"]], [("page 5", 15)])
+        self.assertEqual((y["pages_without_words"], y["words_per_page"]["max_page"], y["words_per_page"]["mean"]), (1, "page 5", 7.0))  # 21 words on 3 pages
         self.assertEqual(ew.young_stats("a " * 19)["words_per_page"]["nearest"], "first paragraphs")  # by ratio: 19 is nearer to 13 by plain difference
         for text, want in (("1\nA cat.\n2\nA dog.\n3\nA cat and a dog.", ("page marks", [2, 2, 5])),
                            ("Page one\nHi.\nPage twenty-two\nHo ho.\nPage three\nHa.", ("page marks", [1, 2, 1])),
@@ -466,6 +466,22 @@ class TestJob(Base):
             y = ew.young_stats(text)
             self.assertEqual((y["pages_from"], y["words_per_page"]["each"]), want, text)
         self.assertIsNone(ew.young_stats("Page 1\nPage 2\nPage 3\n"))
+
+    def test_young_reads_the_marks_and_notes_of_real_manuscripts(self):
+        for text, want in (("Page 4 (left)\nA cat.\nPAGE 6-7 (spread)\nA dog ran.\nPage 12 (spread 5)\nHo.\nPage 3 (of the letter) was torn.", ([2, 3, 8], "page 12")),
+                           ("Pg. 4\nA cat.\nPg 5\nA dog ran.\npgs. 6-7\nHo.", ([2, 3, 1], "page 5")),
+                           ("> **Page 2**:\nA cat.\n=== Page 5 ===\nA dog ran.\n=== Page 9 ===\nHo.", ([2, 3, 1], "page 5")),
+                           ("## Spread 2 — The Big Old Door\n> A cat.\n## 📖 Spread 3 — Out\nA dog ran.\n## Spread 4 (pages 8 and 9, 1 word)\nHo.", ([2, 3, 1], "spread 3")),
+                           ("[Spread 1]\n*Illustration: a mill at dusk.*\nA cat.\n[Spread 2]\n**Visual direction:** all blue\nA dog ran.\n[Spread 3]\n- **Image**: a hen\nThe picture fell.\nHo.", ([2, 3, 4], "spread 3"))):
+            y = ew.young_stats(text)
+            self.assertEqual((y["words_per_page"]["each"], y["words_per_page"]["max_page"]), want, text)
+        y = ew.young_stats("".join("Spread %d\nA cat.\n**Mood:** blue\n" % i for i in range(1, 5)))
+        self.assertEqual((y["spreads"], y["labels_counted"]), (4, {"Mood": 4}))
+        f = self.tmp / "spreads.md"
+        f.write_text("".join("Spread %d\nA cat in a helicopter.\n**Mood:** blue\n" % i for i in (1, 2, 7)), encoding="utf-8")
+        out = run("stats", str(f), "--young")[1]
+        for w in ("3 of these are spreads", "Mood (3)", "most 7 (spread 1)", "helicopter spread 1, spread 2, spread 7"):
+            self.assertIn(w, out)
 
     def test_young_prints_the_nearest_level_and_says_when_pages_are_guessed(self):
         for text, want in (("".join("Page %d\nThe red hen sat on a big egg today.\n" % i for i in range(1, 9)), ("nearest: first words by words a page", "first paragraphs by sentence length", "(by the page marks)")),
