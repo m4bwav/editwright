@@ -43,7 +43,7 @@ Ask in your own words: "edit my short story ./story.md", "give me an editorial l
 | `ew.py intake FILE --genre short-story --level full --author "Name"` | snapshot and hash the source; write `clean.md` (encoding, whitespace, quotes, dashes, paragraph breaks; never a word) and `cleanup-log.md` |
 | `ew.py show JOB --para 10-20` | numbered paragraphs, the anchors suggestions use |
 | `ew.py ripple JOB --before "..." --after "..."` | after you changed one fact, the paragraphs that may still state the old one |
-| `ew.py stats JOB` | sentence-length spread, close repeats, -ly adverbs, filter and crutch words, dialogue share; for nonfiction also heavy nouns, long lists and paragraphs with no link back (counts, not verdicts) |
+| `ew.py stats JOB` | sentence-length spread, close repeats, -ly adverbs, filter and crutch words, stock gestures, dialogue share; for nonfiction also heavy nouns, long lists and paragraphs with no link back (counts, not verdicts) |
 | `ew.py chunk JOB` | split a long manuscript into chunks of whole paragraphs |
 | `ew.py suggest JOB file.json` | validate suggestions (every quote must be found verbatim) and write `suggestions.md`, `review.md` (CriticMarkup) and the ledger |
 | `ew.py export JOB` | `review.docx` with tracked changes and comments for Word or Google Docs |

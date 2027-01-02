@@ -1,7 +1,7 @@
 ---
 title: Fiction diagnosis
 kind: kb
-checked: 2026-11-17
+checked: 2027-01-02
 summary: Read when diagnosing a story or novel; diagnostic questions by area, craft lenses with their status, and choices not to flag.
 ---
 # Fiction diagnosis
@@ -13,6 +13,7 @@ Every item is a question. Report findings with locations and options; the author
 - Whose story is it? Are POV changes deliberate and signalled?
 - Where does distance jump more than one rung without a bridge?
 - Is interior monologue tagged in a way that breaks the voice?
+- Who is the narrator telling this to, on what occasion, and why now? (Prose ch. 5)
 - Does a POV holder get one section only, or first appear late? Count sections per POV. (Dodd)
 - Does the narrator tell what the character cannot know ("if only he knew")? Plant the clue in what the character notices instead. (Dodd)
 
@@ -44,7 +45,7 @@ Every item is a question. Report findings with locations and options; the author
 
 **Dialogue**
 - Ornate tags or adverbs; too many beats or none? (Browne & King)
-- What is the scene about beneath the talk? (Baxter, subtext)
+- What is the scene about beneath the talk? (Baxter, subtext) Do lines only carry plot, or tell a listener what he already knows? (Prose ch. 7)
 - In a quarrel, does each reply push the other speaker further into their habit? Can a refusal fail because the hearer misses it? (Tannen 2017, from real talk among friends, not fiction)
 - In a quarrel or confrontation, run the stress-behaviour lens in [conflict-scenes.md](conflict-scenes.md).
 

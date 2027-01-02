@@ -28,7 +28,7 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 
 # Default limits on AI-written words that apply may bring in while human-authored mode is on.
 # Reasons: ai-docs/decisions (word thresholds). Fiction, poetry and scripts: none at all.
@@ -944,6 +944,8 @@ def text_stats(text, top=12):
     structure = structure_lists(paras)
     per_k = lambda c: round(1000.0 * c / n, 1)
     clarity["nominalisations"]["per_1000"] = per_k(clarity["nominalisations"]["count"])
+    gest = stock_gestures(paras)
+    gest["per_1000"] = per_k(gest["count"])
     return {
         "words": len(all_words), "paragraphs": len(paras), "sentences": len(sents),
         "sentence_length": {"mean": round(statistics.mean(lens), 1), "median": statistics.median(lens),
@@ -964,7 +966,7 @@ def text_stats(text, top=12):
         "was_ing": ing, "began_started_to": started,
         "dialogue_tags": dict(tags.most_common(top)),
         "same_first_word_in_a_row": dict(starts.most_common(6)),
-        "look": look,
+        "stock_gestures": gest, "look": look,
         "opening": opening,
         "clarity": clarity,
         "structure": structure,
@@ -1007,6 +1009,41 @@ def opening_lists(paras):
         if not left:
             break
     return {"words": n, "ly_per_1000": round(1000.0 * ly / (n or 1), 1), "opens_with_speech": bool(first)}
+
+
+_POSS = r"(?:his|her|my|their|your|its)"
+STOCK_GESTURES = [(k, re.compile(v, re.I)) for k, v in (
+    ("nod", r"\bnod(?:s|ded|ding)?\b"),
+    ("shrug", r"\bshrug(?:s|ged|ging)?\b"),
+    ("sigh", r"\bsigh(?:s|ed|ing)?\b"),
+    ("smile or frown", r"\b(?:smil(?:es?|ed|ing)|grin(?:s|ned|ning)?|smirk(?:s|ed|ing)?|frown(?:s|ed|ing)?)\b"),
+    ("glance", r"(?<!at a )(?<!at first )\bglanc(?:es?|ed|ing)\b"),
+    ("head", r"\b(?:shak|shook|tilt|cock|hung|duck)\w* %s head\b" % _POSS),
+    ("eyes", r"\b(?:roll|narrow|widen|squint|lower|avert|clos)(?:e|s|es|ed|ing)? %s eyes\b|\b%s eyes (?:widen|narrow|dart|flick|lock|met|lit)\w*" % (_POSS, _POSS)),
+    ("brow", r"\b(?:rais|arch|lift|furrow|knit|cock)\w* (?:an?|one|%s) (?:eye)?brows?\b|\b(?:eye)?brows? (?:rose|furrow|knit|lift|arch)\w*" % _POSS),
+    ("breath", r"\b(?:took|takes?|taking|drew|draws?|let|lets|releas\w+|held|holding|holds?) (?:\w+ ){0,3}breath\b|\bexhal(?:es?|ed|ing)\b"),
+    ("heart", r"\bheart(?:beat)? (?:\w+ ){0,2}?(?:pound|rac|hammer|skip|thump|thud|sank|leap|leapt|jump)\w*"),
+    ("lip", r"\b(?:bit|biting|bites?|lick\w*|purs\w+|press\w*) %s (?:lower |bottom )?lips?\b" % _POSS),
+    ("jaw, teeth or fists", r"\b(?:clench|grit|tighten)\w* %s (?:jaw|teeth|fists?)\b|\b%s (?:jaw|fists?|stomach|throat|chest) (?:clench|tighten|drop|churn)\w*" % (_POSS, _POSS)),
+    ("swallow", r"\bswallow(?:s|ed) hard\b|\bgulp(?:s|ed)\b"),
+    ("hair", r"\b(?:ran|runs?|running) (?:a hand|%s (?:hands?|fingers)) through %s (?:\w+ )?hair\b" % (_POSS, _POSS)))]
+
+GESTURE_TOP = 5  # per 1000 words; 12 of 632 published short stories are over it, 66 of 320 amateur ones (R-20270102-1)
+
+
+def stock_gestures(paras):
+    """Gestures any character could make, in narration only (Prose ch. 9). Counts and places, never a verdict."""
+    top, where = collections.Counter(), set()
+    for i, p in enumerate(paras, 1):
+        if p.startswith("#"):
+            continue
+        narr = QUOTE_RE.sub(" ", p)
+        for name, rx in STOCK_GESTURES:
+            k = len(rx.findall(narr))
+            if k:
+                top[name] += k
+                where.add(i)
+    return {"count": sum(top.values()), "top": top.most_common(8), "paras": sorted(where)[:20]}
 
 
 def look_lists(paras):
@@ -1162,6 +1199,13 @@ def cmd_stats(a):
            pl(lk["exclamations_in_narration"])))
     print("named feelings in narration: %d (%s) %s" %
           (em["count"], ", ".join("%s %d" % kv for kv in em["top"][:6]) or "none", pl(em["paras"])))
+    ge = st["stock_gestures"]
+    if ge["count"]:
+        rate = ""
+        if st["words"] >= 600:  # a rate over fewer words jumps about
+            rate = ", %s per 1000 (fiction; %s)" % (ge["per_1000"], "98 in 100 published stories stay at %d or less" % GESTURE_TOP
+                                                    if ge["per_1000"] > GESTURE_TOP else "usual in published stories")
+        print("stock gestures in narration: %d%s: %s %s" % (ge["count"], rate, ", ".join("%s %d" % kv for kv in ge["top"][:6]), pl(ge["paras"])))
     if "chapter_words" in lk:
         cw = lk["chapter_words"]
         print("chapter words %s, variation %s%s" % (cw["counts"][:12], cw["cv"],
