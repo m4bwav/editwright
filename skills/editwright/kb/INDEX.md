@@ -15,7 +15,7 @@ summary: Read first, to pick the one kb file the task needs.
 - [line-copy-proof.md](line-copy-proof.md): read when running a line, copy or proof pass, weighing a repeated fix, or reading ew.py stats.
 - [changed-fact.md](changed-fact.md): read when the author changed one fact and other lines may still state the old one (`EW ripple`).
 - [long-manuscripts.md](long-manuscripts.md): read when the manuscript runs 80k to 150k words.
-- [syntax.md](syntax.md): read during a line or copy pass in any genre for agreement, paired markers, garden paths, misattached modifiers, centre-embedding, heavy last and known before new.
+- [syntax.md](syntax.md): read during a line or copy pass in any genre for agreement, paired markers, garden paths, misattached modifiers, centre-embedding, heavy last and known before new, and to tell a tense slip or broken-off sentence from a choice.
 - [nonfiction.md](nonfiction.md): read when checking an argument or facts, or choosing a style guide.
 - [clarity.md](clarity.md): read during a nonfiction line pass for zombie nouns, light verbs, metaconcepts, scare quotes, hedges, abbreviations and role names.
 - [structure.md](structure.md): read during a structural pass on reports, memos, briefs and papers (containers, maps, roadsigns, default orders), and for legal and business documents.

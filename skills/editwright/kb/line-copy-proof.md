@@ -60,7 +60,7 @@ Counts are prompts to look, never verdicts. A count names where to read; the fin
 - Stock gestures (nods, sighs, smiles, pounding hearts) in narration: over 5 per 1,000 words is rare in published short stories (25 of 805; crime 13 of 173) and common in amateur ones (66 of 320). Below that they hardly differ; which ones to raise is `stock-beat` in [story-checks.md](story-checks.md). Not counted: novels, romance, scripts. Speech in single quotation marks or after a dash reads as narration.
 - The `look` block points to [story-checks.md](story-checks.md); the `clarity` and `structure` lines to [clarity.md](clarity.md) and [structure.md](structure.md).
 - Set the genre first (AutoCrit lesson); what counts as a problem depends on it.
-- Check the style sheet's "author style, keep" entries before flagging. Fragments, odd punctuation and long sentences are often deliberate.
+- Check the style sheet's "author style, keep" entries before flagging. Fragments, odd punctuation and long sentences are often deliberate: [slip or choice](syntax.md#slip-or-choice).
 - Compare against the book's own baseline, not a bestseller average (regression to the mean).
 - Run the counts before any model call: cheap, deterministic, explainable.
 
