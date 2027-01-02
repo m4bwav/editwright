@@ -69,6 +69,16 @@ Best sources (primary first): CIEP, EFA and ACES pages; Chicago Manual of Style 
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so. `Track` is subject, tooling, practice, or testing.
 
+### R-20270102-3 · 2027-01-02 · Tense slips and broken-off sentences: no counter, one question
+- Summary: the book says an unwanted change of tense escapes its own writer, and that a fragment, a passive or a change of tense is right when it has a purpose. `tense` was a label here with no check behind it.
+- A counter was tried and dropped. A paragraph whose narration stands in the other tense occurs in 39 to 56 of 100 published short stories (805, seven draws) and in 60 of 120 amateur ones. One action verb in the present between two past sentences: 1 to 17 of 100 published stories, 7 and 23 of 100 amateur ones, and most of the amateur hits read by eye were stories told in the present or verbs with one form.
+- The question instead, on two local models: 16 published paragraphs a round, eight left alone (each with a change of tense or a fragment of the writer's own) and eight with one planted slip. On the second round, with fresh paragraphs and the final wording, planted slips raised went from 8 to 8 and from 2 to 4 of 8; other lines fell from 48 to 29 and from 55 to 35. Both models still raised something on most untouched paragraphs, because the test asked them to look for it.
+- Limits: one draw per paragraph, two small models, short stories only. Six of eight planted slips were tenses.
+- Track: subject, testing
+- Sources: Roy Peter Clark, The Glamour of Grammar (2010), ch. 33, 35 and 38, paraphrased
+- Magnitude: n/a (added source)
+- Applied: C-20270102-3
+
 ### R-20270102-2 · 2027-01-02 · Books for young readers: what levelled storybooks hold, and what commas do not say
 - Summary: the book gives each kind of children's book measures of its own. Checked on English books with a level from their publisher. African Storybook, 2,354 books, five levels: middle values 8, 13, 26, 38 and 55 words a page, 6.2, 7.6, 10.0, 10.0 and 10.9 words a sentence. Pratham Books, 154 books, levels 1 to 4 (not used while the counts were written): 14, 31, 70 and 141 words a page, 6.2, 7.3, 10.6 and 9.2 words a sentence. So both start at 6 words a sentence, as the book says for its first level (five to seven), and differ by up to four times in words a page.
 - On one half of the African Storybook set, cuts between the middle values of the other half named the right level from words a page in 47 of 100 books, the right one or its neighbour in 91; from sentence length in 26 and 60.

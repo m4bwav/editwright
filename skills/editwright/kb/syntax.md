@@ -1,8 +1,8 @@
 ---
 title: Syntax checks for the line pass
 kind: kb
-checked: 2026-11-20
-summary: Read during a line or copy pass in any genre for sentence-structure faults (agreement, paired markers, pronoun case, garden paths, misattached modifiers, centre-embedding, heavy last, known before new).
+checked: 2027-01-02
+summary: Read during a line or copy pass in any genre for sentence-structure faults (agreement, paired markers, pronoun case, garden paths, misattached modifiers, centre-embedding, heavy last, known before new) and for a change of tense or a fragment that may be a slip.
 ---
 # Syntax checks for the line pass
 
@@ -27,6 +27,11 @@ For any genre, fiction included. Each item is something to read for and raise as
 - **Mention order and event order.** Before, after and preposed time clauses can tell events out of order; check the reader can recover the real sequence.
 - **Negation.** Deny only what a reader might believe; otherwise ask for the plain affirmative. Three or more negatives in one sentence often end up meaning the opposite. Put "not" and "only" next to the words they limit.
 - **One connective per relation.** "The reason is because" and "so therefore" mark one link twice.
+
+## Slip or choice
+For each change of tense and each broken-off sentence, read the sentences before and after it. Raise it when they go on as before and it does no job there. Jobs: a truth that still holds, a look back, a step out of the story, a stop on a shock, a list of what is seen. What does a job is not mentioned. Raise a passive or a long sentence only when it hides somebody who matters or loses the reader.
+
+Do not go by counts: by a rough one, about half of published short stories have a paragraph in the other tense. After Clark, *The Glamour of Grammar* (2010), ch. 33, 35 and 38; tried on two models.
 
 ## Not a finding
 - A long sentence that branches right or runs flat reads easily; do not flag length alone.

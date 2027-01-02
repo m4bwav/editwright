@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20270102-3 · 2027-01-02 · Slip or choice: a question for a change of tense and a broken-off sentence (0.9.1)
+- because: R-20270102-3 (Roy Peter Clark, The Glamour of Grammar); the pages said that fragments are often deliberate and gave no way to tell, and nothing looked for a tense slip
+- files: kb/syntax.md (new section), kb/line-copy-proof.md (link), kb/INDEX.md, version fields
+- Raise it when the sentences around it go on as before and it does no job; what does a job is not mentioned.
+
 ### C-20270102-2 · 2027-01-02 · A page for picture books and early readers, and `stats --young` (0.9.0)
 - because: R-20270102-2 (Kathleen T. Horning, From Cover to Cover); the kb judged every story by adult measures, and `stats` lists as repeats what a picture book is built on
 - files: kb/young-readers.md (new), kb/INDEX.md, SKILL.md (pointer), scripts/ew.py (`young_pages`, `young_stats`, `stats --young`), tests/test_ew.py, README.md, version fields
