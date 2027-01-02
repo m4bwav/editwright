@@ -450,12 +450,12 @@ class TestJob(Base):
 
     def test_young_finds_the_pages_and_leaves_art_notes_out(self):
         story = ("Milo\nby Ann Lee\n\nPage 1\nMilo runs.\n\nPage 2\n[Illo: Milo at an enormous waterfall]\n\nPages 3-4: Milo stops. \"Hello, Frog!\"\n\n"
-                 "**Page 5**\nArt: night\nFrog hops to the helicopter with Milo and with Benjamina and with the old black dog.\n")
+                 "**Page 5**\nArt: night\nFrog hops to the helicopter with Milo and with Benjamina and with Benjamina’s black dog.\n")
         y = ew.young_stats(story)
-        self.assertEqual((y["pages"], y["pages_from"], y["words_per_page"]["each"], y["words_before_page_1"]), (4, "page marks", [2, 0, 4, 16], 4))
+        self.assertEqual((y["pages"], y["pages_from"], y["words_per_page"]["each"], y["words_before_page_1"]), (4, "page marks", [2, 0, 4, 15], 4))
         self.assertEqual(y["long_words"]["where"], {"helicopter": [4]})  # Benjamina is a name
-        self.assertEqual([(x["page"], x["words"]) for x in y["sentences_over_10"]], [(4, 16)])
-        self.assertEqual((y["pages_without_words"], y["words_per_page"]["max_page"], y["words_per_page"]["mean"]), (1, 4, 7.3))  # 22 words on 3 pages
+        self.assertEqual([(x["page"], x["words"]) for x in y["sentences_over_10"]], [(4, 15)])
+        self.assertEqual((y["pages_without_words"], y["words_per_page"]["max_page"], y["words_per_page"]["mean"]), (1, 4, 7.0))  # 21 words on 3 pages
         self.assertEqual(ew.young_stats("a " * 19)["words_per_page"]["nearest"], "first paragraphs")  # by ratio: 19 is nearer to 13 by plain difference
         for text, want in (("1\nA cat.\n2\nA dog.\n3\nA cat and a dog.", ("page marks", [2, 2, 5])),
                            ("Page one\nHi.\nPage twenty-two\nHo ho.\nPage three\nHa.", ("page marks", [1, 2, 1])),

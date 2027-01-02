@@ -1212,11 +1212,11 @@ def young_stats(text):
     sents, names, longw = [], set(), {}
     for i, p in enumerate(pages, 1):
         p = re.sub(r"^#+ ", "", p, flags=re.M)
-        names |= {norm_word(w) for w in re.findall(r"(?<=[a-z,;] )[A-Z]\w+", " ".join(p.split()))}
+        names |= {re.sub(r"['’]s$", "", norm_word(w)) for w in re.findall(r"(?<=[a-z,;] )[A-Z]\w+", " ".join(p.split()))}
         sents += [(i, len(words(s)), s) for s in sentences(" ".join(p.split()))]
     for i, p in enumerate(pages, 1):
         for w in words(p):
-            k = norm_word(w)
+            k = re.sub(r"['’]s$", "", norm_word(w))
             if sum(c.isalpha() for c in k) >= 8 and k not in names:
                 longw.setdefault(k, []).append(i)
     mean = sum(told) / len(told)
