@@ -28,7 +28,7 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-VERSION = "0.8.0"
+VERSION = "0.9.0"
 
 # Default limits on AI-written words that apply may bring in while human-authored mode is on.
 # Reasons: ai-docs/decisions (word thresholds). Fiction, poetry and scripts: none at all.
@@ -1162,6 +1162,91 @@ def bridge_lists(paras):
     return {"openers": total, "bridged": bridged, "percent": pct, "no_bridge_paras": none_[:20]}
 
 
+# Words a page and words a sentence, middle value of 2,354 English storybooks by the level their publisher gave them (R-20270102-2)
+YOUNG_GROUPS = (("first words", 7.9, 6.2), ("first sentences", 13.1, 7.6), ("first paragraphs", 25.6, 10.0),
+                ("longer paragraphs", 37.9, 10.0), ("read aloud", 54.7, 10.9))
+_NUM = r"\d{1,3}(?:\s*(?:-|–|—|/|&|to|and)\s*\d{1,3})?"
+_NUMW = (r"(?:%s|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|(?:twen|thir)ty(?:[- ][a-z]+)?)" % _NUM)
+PAGE_MARK_RE = re.compile(r"^[#*_\s]*[\[(]?\s*(?:(?:pages?|pp?\.?|spreads?)\s*%s(?=\W*$|\s*[:.)\]*_–—-]|\t)|page (?:turn|break)(?=\W*$))[\s:.)\]*_–—-]*(.*)$"
+                          r"|^\s*%s\s*[.:)]?\s*$" % (_NUMW, _NUM), re.I)
+ART_NOTE_RE = re.compile(r"\[[^\]]*\]|\((?:art|illo|illus|illustration|picture|image)\b[^)]*\)|^\s*(?:art|illo|illus|illustration|picture)(?: notes?)?\s*:.*$", re.I | re.M)
+
+
+def young_pages(text):
+    """(pages, how they were found, words before the first mark). A page is a list of lines; notes to the artist are not read out."""
+    lines = text.replace("\f", "\n* * *\n").split("\n")
+    marks = [PAGE_MARK_RE.match(ln) for ln in lines]
+    if sum(1 for m in marks if m) >= 3:
+        how, hit = "page marks", lambda i: marks[i]
+    elif sum(1 for ln in lines if SCENE_BREAK_RE.match(ln)) >= 3:
+        how, hit = "break lines", lambda i: SCENE_BREAK_RE.match(lines[i])
+    else:
+        return [p for p in paragraphs(ART_NOTE_RE.sub(" ", text)) if not p.startswith("#") and words(p)], "paragraphs", 0
+    pages, cur = [], []
+    for i, ln in enumerate(lines):
+        m = hit(i)
+        if m:
+            pages.append("\n".join(cur))
+            cur = [m.group(1)] if how == "page marks" and m.group(1) else []
+        else:
+            cur.append(ln)
+    pages.append("\n".join(cur))
+    pages = [ART_NOTE_RE.sub(" ", x) for x in pages]
+    front = 0
+    first = next((ln for i, ln in enumerate(lines) if hit(i)), "")
+    if how == "page marks" and not re.search(r"page (?:turn|break)", first, re.I):  # title and byline stand before page 1
+        front = len(words(pages.pop(0)))
+    elif not words(pages[0]):
+        pages.pop(0)
+    while pages and not words(pages[-1]):
+        pages.pop()
+    return pages, how, front
+
+
+def young_stats(text):
+    pages, how, front = young_pages(text)
+    per = [len(words(p)) for p in pages]
+    told = [n for n in per if n]
+    if not told:
+        return None
+    sents, names, longw = [], set(), {}
+    for i, p in enumerate(pages, 1):
+        p = re.sub(r"^#+ ", "", p, flags=re.M)
+        names |= {norm_word(w) for w in re.findall(r"(?<=[a-z,;] )[A-Z]\w+", " ".join(p.split()))}
+        sents += [(i, len(words(s)), s) for s in sentences(" ".join(p.split()))]
+    for i, p in enumerate(pages, 1):
+        for w in words(p):
+            k = norm_word(w)
+            if sum(c.isalpha() for c in k) >= 8 and k not in names:
+                longw.setdefault(k, []).append(i)
+    mean = sum(told) / len(told)
+    lens = [n for _, n, _ in sents]
+    near = lambda v, col: min(YOUNG_GROUPS, key=lambda g: abs(math.log(v / g[col])))[0]
+    over = [(i, n, s) for i, n, s in sents if n > 10]
+    return {"pages": len(pages), "pages_from": how, "pages_without_words": len(pages) - len(told), "words_before_page_1": front, "words": sum(told),
+            "words_per_page": {"mean": round(mean, 1), "max": max(per), "max_page": per.index(max(per)) + 1, "each": per, "nearest": near(mean, 1)},
+            "words_per_sentence": {"mean": round(statistics.mean(lens), 1), "nearest": near(statistics.mean(lens), 2)},
+            "sentences": len(lens), "sentences_over_10": [{"page": i, "words": n, "start": " ".join(s.split())[:60]} for i, n, s in over],
+            "long_words": {"percent": round(100.0 * sum(map(len, longw.values())) / sum(told), 1), "where": {k: v for k, v in sorted(longw.items(), key=lambda kv: -len(kv[1]))}}}
+
+
+def print_young(y):
+    wp, ws = y["words_per_page"], y["words_per_sentence"]
+    print("young readers: %d words on %d pages%s%s" % (y["words"], y["pages"], ", %d without words" % y["pages_without_words"] if y["pages_without_words"] else "",
+          {"page marks": " (by the page marks)", "break lines": " (by the break lines)",
+           "paragraphs": " (NO page marks found: every paragraph is taken as a page; mark them with lines like 'Page 1')"}[y["pages_from"]]))
+    if y["words_before_page_1"]:
+        print("left out before the first page mark: %d words" % y["words_before_page_1"])
+    print("words a page: %s on average, most %d (page %d); each: %s" % (wp["mean"], wp["max"], wp["max_page"], " ".join(map(str, wp["each"][:60]))))
+    print("words a sentence: %s on average; over 10 words: %d of %d%s" % (ws["mean"], len(y["sentences_over_10"]), y["sentences"],
+          "".join("; page %d (%d) %s..." % (x["page"], x["words"], x["start"][:40]) for x in y["sentences_over_10"][:6])))
+    lw = y["long_words"]
+    print("words of 8 letters or more, names left out: %s%%%s" % (lw["percent"], "".join("; %s page %s" % (k, ",".join(map(str, sorted(set(v))[:5]))) for k, v in list(lw["where"].items())[:12])))
+    print("African Storybook's levels, words a page / a sentence: " + ", ".join("%s %.0f / %.0f" % g for g in YOUNG_GROUPS))
+    print("nearest: %s by words a page (another publisher's levels hold two to four times as many), %s by sentence length" % (wp["nearest"], ws["nearest"]))
+    print("(counts only; repeats, short sentences and plain words are the craft in these books: kb/young-readers.md)")
+
+
 def cmd_stats(a):
     p = Path(a.target)
     if p.is_file():
@@ -1170,6 +1255,12 @@ def cmd_stats(a):
     else:
         jdir = resolve_job(a.target, a.works)
         text = read_text(jdir / "clean.md")
+    if a.young:
+        y = young_stats(text)
+        if not y:
+            return fail("no words found on any page")
+        print(json.dumps(y, indent=2, ensure_ascii=False)) if a.json else print_young(y)
+        return 0
     st = text_stats(text)
     if jdir:
         save_json(jdir / "stats.json", st)
@@ -2031,6 +2122,7 @@ def build_parser():
     p = sub.add_parser("stats", help="counts: sentence lengths, repeats, adverbs, filter words, dialogue")
     p.add_argument("target", help="job or text file")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--young", action="store_true", help="a picture book or early reader: counts per page, beside levelled storybooks")
     p.set_defaults(func=cmd_stats)
 
     p = sub.add_parser("suggest", help="validate and add suggestions from a JSON file")

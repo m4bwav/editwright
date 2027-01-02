@@ -69,6 +69,16 @@ Best sources (primary first): CIEP, EFA and ACES pages; Chicago Manual of Style 
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so. `Track` is subject, tooling, practice, or testing.
 
+### R-20270102-2 · 2027-01-02 · Books for young readers: what levelled storybooks hold, and what commas do not say
+- Summary: the book gives each kind of children's book measures of its own. Checked on English books with a level from their publisher. African Storybook, 2,354 books, five levels: middle values 8, 13, 26, 38 and 55 words a page, 6.2, 7.6, 10.0, 10.0 and 10.9 words a sentence. Pratham Books, 154 books, levels 1 to 4 (not used while the counts were written): 14, 31, 70 and 141 words a page, 6.2, 7.3, 10.6 and 9.2 words a sentence. So both start at 6 words a sentence, as the book says for its first level (five to seven), and differ by up to four times in words a page.
+- On one half of the African Storybook set, cuts between the middle values of the other half named the right level from words a page in 47 of 100 books, the right one or its neighbour in 91; from sentence length in 26 and 60.
+- Commas: the book reads many commas as a sign of hard text. On 3,543 passages for grades 3 to 12 ranked by teachers (CLEAR corpus), commas and clause words added nothing once sentence and word length were known (partial correlation with ease -0.03 and +0.02); the share of words of eight letters or more did (-0.24).
+- Limits: publishers set the levels, partly by the length of the text itself, so this is what they publish and not what a child can read. Many of the storybooks are translations or by new writers. The questions in the page are book rules, unverified.
+- Track: subject, testing
+- Sources: Kathleen T. Horning, From Cover to Cover (2nd ed., 2010), ch. 5 and 6, paraphrased; github.com/global-asp (asp-raw-db, pb-source); storyweaver.org.in (levels); CommonLit CLEAR corpus
+- Magnitude: n/a (added source)
+- Applied: C-20270102-2
+
 ### R-20270102-1 · 2027-01-02 · Stock gestures: published and amateur stories differ at the top only
 - Summary: the book says familiar gestures (a racing heart, a lit cigarette) fill pages and tell nothing. Counted in the narration of whole stories: 160 from two fantasy and science fiction magazines and 472 from two literary ones, beside 320 amateur ones from two open writing sites. Over 5 per 1,000 words: 7 of 160, 5 of 472, 66 of 320. Medians are close (1.4 to 2.9 published, 2.5 to 2.8 amateur), and below the limit the rate says nothing; on the first 1,250 words the science fiction magazine was no different from the amateurs at all. 55 hits read by eye: 52 were such gestures.
 - Held out: 173 stories from a crime magazine, 13 over 5 (median 2.4), so 25 of 805 in all; 222 stretches of 3,000 words from ten books of stories printed between 1892 and 1922, 4 over 5. 50 more hits read by eye: 49 were such gestures.
