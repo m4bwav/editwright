@@ -439,8 +439,8 @@ class TestJob(Base):
         self.assertEqual((got["paras"], got["top"][0]), ([2, 4], ("sigh", 2)))
 
     def test_stock_gesture_line_gives_a_rate_for_a_real_text_only(self):
-        for text, want in (("The rain fell on the long road home. " * 100 + "He nodded.", "stock gestures in narration: 1, 1.2 per 1000 (fiction; usual in published stories): nod 1 P1"),
-                           ("The rain fell on the road and he nodded. " * 100, "98 in 100 published stories stay at 5 or less"),
+        for text, want in (("The rain fell on the long road home. " * 100 + "He nodded.", "stock gestures in narration: 1, 1.2 per 1000 (fiction; usual in published short stories): nod 1 P1"),
+                           ("The rain fell on the road and he nodded. " * 100, "97 in 100 published short stories stay at 5 or less"),
                            ("He nodded.", "stock gestures in narration: 1: nod 1 P1")):
             f = self.tmp / "gest.md"
             f.write_text(text, encoding="utf-8")

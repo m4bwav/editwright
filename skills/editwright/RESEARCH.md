@@ -71,7 +71,8 @@ Newest first. One entry per material finding; a quiet refresh gets one entry say
 
 ### R-20270102-1 · 2027-01-02 · Stock gestures: published and amateur stories differ at the top only
 - Summary: the book says familiar gestures (a racing heart, a lit cigarette) fill pages and tell nothing. Counted in the narration of whole stories: 160 from two fantasy and science fiction magazines and 472 from two literary ones, beside 320 amateur ones from two open writing sites. Over 5 per 1,000 words: 7 of 160, 5 of 472, 66 of 320. Medians are close (1.4 to 2.9 published, 2.5 to 2.8 amateur), and below the limit the rate says nothing; on the first 1,250 words the science fiction magazine was no different from the amateurs at all. 55 hits read by eye: 52 were such gestures.
-- Limits: short stories only, online amateurs, no crime, romance or novels. The limit was read off the same stories, except half of the literary ones (4 of 233 over it). Nothing here says that cutting gestures sells a story.
+- Held out: 173 stories from a crime magazine, 13 over 5 (median 2.4), so 25 of 805 in all; 222 stretches of 3,000 words from ten books of stories printed between 1892 and 1922, 4 over 5. 50 more hits read by eye: 49 were such gestures.
+- Limits: short stories only, amateurs from two open sites, no romance or novels. The limit was read off the same stories, except half of the literary ones (4 of 233 over it), the crime stories and the older books. Single quotation marks and dashes are not read as speech. Nothing here says that cutting gestures sells a story.
 - Track: subject, testing
 - Sources: Francine Prose, Reading Like a Writer (2006), ch. 2 to 10, paraphrased; counts with `ew.py stats`
 

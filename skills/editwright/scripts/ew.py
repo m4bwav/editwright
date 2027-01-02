@@ -1028,7 +1028,7 @@ STOCK_GESTURES = [(k, re.compile(v, re.I)) for k, v in (
     ("swallow", r"\bswallow(?:s|ed) hard\b|\bgulp(?:s|ed)\b"),
     ("hair", r"\b(?:ran|runs?|running) (?:a hand|%s (?:hands?|fingers)) through %s (?:\w+ )?hair\b" % (_POSS, _POSS)))]
 
-GESTURE_TOP = 5  # per 1000 words; 12 of 632 published short stories are over it, 66 of 320 amateur ones (R-20270102-1)
+GESTURE_TOP = 5  # per 1000 words; 25 of 805 published short stories are over it (crime 13 of 173), 66 of 320 amateur ones (R-20270102-1)
 
 
 def stock_gestures(paras):
@@ -1203,8 +1203,8 @@ def cmd_stats(a):
     if ge["count"]:
         rate = ""
         if st["words"] >= 600:  # a rate over fewer words jumps about
-            rate = ", %s per 1000 (fiction; %s)" % (ge["per_1000"], "98 in 100 published stories stay at %d or less" % GESTURE_TOP
-                                                    if ge["per_1000"] > GESTURE_TOP else "usual in published stories")
+            rate = ", %s per 1000 (fiction; %s)" % (ge["per_1000"], "97 in 100 published short stories stay at %d or less" % GESTURE_TOP
+                                                    if ge["per_1000"] > GESTURE_TOP else "usual in published short stories")
         print("stock gestures in narration: %d%s: %s %s" % (ge["count"], rate, ", ".join("%s %d" % kv for kv in ge["top"][:6]), pl(ge["paras"])))
     if "chapter_words" in lk:
         cw = lk["chapter_words"]
