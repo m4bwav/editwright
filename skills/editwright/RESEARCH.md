@@ -69,6 +69,14 @@ Best sources (primary first): CIEP, EFA and ACES pages; Chicago Manual of Style 
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so. `Track` is subject, tooling, practice, or testing.
 
+### R-20270101-1 · 2027-01-01 · First pages: which of Lukeman's signs hold on published openings
+- Summary: the book gives the order an agent reads in and some signs to go by. Counted on the first 1,250 words of 160 stories from two online fantasy and science fiction magazines, 120 stories from an open writing-prompt set and 200 from an open story forum (the last held out while the count was chosen). -ly adverbs separate published from amateur (chance that an amateur opening has the higher rate: 0.77 and 0.72; published median about 7.5 per 1,000, middle 80% from 3 to 14), and amateur openings start with speech three to four times as often. Question marks, brackets, adjectives and the number of names do not separate them, or point the other way. A counter for small talk was tried and dropped (14% against 18%). On the forum no sign went with votes (adverbs +0.12, 95% interval -0.02 to +0.27).
+- Limits: two magazines of one field, short stories only, online amateurs who mostly post first drafts. Nothing here says that cutting adverbs sells a story.
+- Track: subject, testing
+- Sources: Noah Lukeman, The First Five Pages (Fireside, 2000), introduction and ch. 1 to 19, paraphrased; counts with `ew.py stats` and a part-of-speech tagger
+- Magnitude: n/a (added source)
+- Applied: C-20270101-1
+
 ### R-20261218-1 · 2026-12-18 · Subject: EU text-marking dates settled; no new author-policy changes
 - Summary: Art. 50(4) deployer labelling applies since 2026-08-02; Art. 50(2) machine-readable marking for generative systems already on the market before then had an Omnibus grace to 2026-12-02, now passed. The final Code of Practice (published 2026-06-10) needs two marking layers but one for free-form text, and human review with editorial responsibility removes the deployer's labelling duty, which matches editwright's suggest-only stance (the author keeps the pen). KDP, Authors Guild, Clarkesworld: no policy change found since 2026-11-07 (search returned only the 2023 KDP rule). Tooling, practice, testing: nothing new found in this pass.
 - Track: subject. Sources: https://www.reedsmith.com/our-insights/blogs/viewpoints/102nbz0/transparency-obligations-for-ai-generated-content-the-code-of-practice-adequacy/, https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content, https://www.jonesday.com/en/insights/2026/06/european-commission-publishes-final-code-of-practice-on-marking-and-labelling-aigenerated-content

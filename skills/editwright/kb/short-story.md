@@ -25,7 +25,7 @@ Synthesised from Le Guin, Saunders and The Writer; judgement, not quotes.
 - Leaping: which transitions walk where they could jump?
 - Does the ending answer the question the opening raised, even obliquely?
 - In flash: do the title and the last line carry their weight?
-- First 500 words: does something happen to someone, or is it setting and backstory?
+- First 500 words: does something happen to someone, or is it setting and backstory? More in [opening.md](opening.md).
 
 ## Why slush readers reject
 The Writer (2024-07-12, writermag.com/?p=56828):

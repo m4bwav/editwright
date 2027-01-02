@@ -28,7 +28,7 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-VERSION = "0.6.3"
+VERSION = "0.7.0"
 
 # Default limits on AI-written words that apply may bring in while human-authored mode is on.
 # Reasons: ai-docs/decisions (word thresholds). Fiction, poetry and scripts: none at all.
@@ -934,6 +934,7 @@ def text_stats(text, top=12):
     started = len(re.findall(r"\b(?:began|begun|begins|started|starts)\s+to\b", text, re.I))
     longest = sorted(sents, key=lambda x: -x[2])[:5]
     look = look_lists(paras)
+    opening = opening_lists(paras)
     clarity = clarity_lists(paras)
     structure = structure_lists(paras)
     per_k = lambda c: round(1000.0 * c / n, 1)
@@ -959,9 +960,33 @@ def text_stats(text, top=12):
         "dialogue_tags": dict(tags.most_common(top)),
         "same_first_word_in_a_row": dict(starts.most_common(6)),
         "look": look,
+        "opening": opening,
         "clarity": clarity,
         "structure": structure,
     }
+
+
+OPENING_WORDS = 1250  # five double-spaced pages
+PUBLISHED_LY = (3, 14)  # -ly adverbs per 1000 in the middle 80% of published openings (R-20270101-1)
+
+
+def opening_lists(paras):
+    """The first five pages as a stranger reads them (Lukeman, The First Five Pages): only the signs that set published
+    openings apart from amateur ones in our count. Headings and scene marks are skipped."""
+    left, ly, n, first = OPENING_WORDS, 0, 0, None
+    for p in paras:
+        ws = words(p)
+        if p.startswith("#") or p == "* * *" or not ws:
+            continue
+        if first is None and (len(ws) > 8 or re.search(r"[.!?…”\"*_]$", p.rstrip())):  # not a chapter title
+            first = bool(re.match(r"[“‘\"]", p.lstrip("*_ ")))
+        ws = ws[:left]
+        left -= len(ws)
+        n += len(ws)
+        ly += sum(1 for w in map(norm_word, ws) if w.endswith("ly") and len(w) > 4 and w not in LY_EXCEPT)
+        if not left:
+            break
+    return {"words": n, "ly_per_1000": round(1000.0 * ly / (n or 1), 1), "opens_with_speech": bool(first)}
 
 
 def look_lists(paras):
@@ -1121,6 +1146,12 @@ def cmd_stats(a):
         cw = lk["chapter_words"]
         print("chapter words %s, variation %s%s" % (cw["counts"][:12], cw["cv"],
                                                     " (all about the same length)" if cw["all_same_length"] else ""))
+    op = st["opening"]
+    if op["words"] >= 500:  # a rate over fewer words jumps about
+        lo, hi = PUBLISHED_LY
+        print("opening (fiction), first %d words: -ly adverbs %s per 1000 (published openings %d to %d)%s; opens with speech: %s" %
+              (op["words"], op["ly_per_1000"], lo, hi, ", above" if op["ly_per_1000"] > hi else "",
+               "yes" if op["opens_with_speech"] else "no"))
     cl, sr = st["clarity"], st["structure"]
     print("clarity (nonfiction): nominalisations %s per 1000 (%s), dense in %s; light verb + noun %d (%s)" %
           (cl["nominalisations"]["per_1000"], ", ".join("%s %d" % kv for kv in cl["nominalisations"]["top"][:5]) or "none",
