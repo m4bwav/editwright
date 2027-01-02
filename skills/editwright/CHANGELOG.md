@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20270101-1 · 2027-01-01 · A page for the opening pages, and a published range for adverbs in `stats` (0.7.0)
+- because: R-20270101-1 (Noah Lukeman, The First Five Pages); the kb had five lines on openings and no order to read them in
+- files: kb/opening.md (new), kb/INDEX.md, kb/fiction.md, kb/short-story.md, kb/line-copy-proof.md, SKILL.md (pointer), scripts/ew.py (`opening_lists`, `stats`), tests/test_ew.py
+- The page reads the first 1,250 words in the order a stranger stops: sentences, talk, people and place, promise. It gives named checks, at most three findings, and a list of signs that published openings show as often as amateur ones, so they are never raised as faults by themselves. `stats` prints one more line for a text of 500 words or more: the -ly rate of the opening beside the published range, and whether it opens with speech. The adverb count of `stats` no longer takes names (Emily, Kelly) or adjectives and nouns in -ly (deadly, butterfly) for adverbs.
+
 ### C-20261223-1 · 2026-12-23 · `ew.py --version` and reports name the right version (0.6.3)
 - because: the script still said 0.6.1 in 0.6.2, so a report did not show which version wrote it
 - files: scripts/ew.py, tests/test_ew.py

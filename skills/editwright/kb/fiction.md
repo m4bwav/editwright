@@ -52,7 +52,7 @@ Every item is a question. Report findings with locations and options; the author
 - Does the self-revelation answer the weakness set up early? (Truby)
 - Is the protagonist active, with emotional reaction to events? (The Writer, 2024)
 
-**Openings**
+**Openings** ([opening.md](opening.md))
 - Can premise, genre and reader be stated in three sentences? If not, that is finding 1. (Story Grid)
 - Backstory or description before anything happens to someone? Could it be implied instead? (writermag.com/?p=56828, Dodd)
 

@@ -427,6 +427,45 @@ class TestJob(Base):
         self.assertEqual(ew.look_lists(["One paragraph."])["ing_as_openers"]["count"], 0)
         self.assertNotIn("chapter_words", ew.look_lists(["# A", "x", "# B", "y"]))
 
+    def test_opening_counts_the_first_five_pages_only(self):
+        calm = "He walked home and sat down. " * 50  # 300 words
+        op = ew.opening_lists(["# One", "* * *", "“Softly,” she said quietly.", calm, calm, calm, calm, "x " * 50, "slowly " * 100])
+        self.assertEqual(op["words"], ew.OPENING_WORDS)  # 4 + 1200 and the first 46 of the block after them
+        self.assertEqual(op["ly_per_1000"], 1.6)  # softly and quietly; the block of slowly lies past the limit
+        self.assertTrue(op["opens_with_speech"])
+
+    def test_opening_edges(self):
+        self.assertEqual(ew.opening_lists([]), {"words": 0, "ly_per_1000": 0.0, "opens_with_speech": False})
+        self.assertFalse(ew.opening_lists(["He said “no” quickly."])["opens_with_speech"])
+        self.assertTrue(ew.opening_lists(['"No."'])["opens_with_speech"])
+        self.assertTrue(ew.opening_lists(["*“No.”*"])["opens_with_speech"])
+        self.assertTrue(ew.opening_lists(["CHAPTER ONE", "The Long Way", "“No,” he said."])["opens_with_speech"])  # a title is no opening
+        self.assertFalse(ew.opening_lists(["Night.", "“No,” he said."])["opens_with_speech"])
+        self.assertEqual(ew.opening_lists(["The family only came early."])["ly_per_1000"], 0.0)
+        for first in ("1.", "IV.", "**The Long Way.**", 'The Man Who Said "No" Twice', "Night Shift\nby A. Writer"):
+            self.assertTrue(ew.opening_lists([first, "“No,” he said."])["opens_with_speech"], first)
+        for first in ("«No», he said.", "„No“, he said.", "— No, he said.", "'No,' he said."):
+            self.assertTrue(ew.opening_lists([first])["opens_with_speech"], first)
+        self.assertFalse(ew.opening_lists(["'Twas the night before, and nobody in the house slept."])["opens_with_speech"])
+
+    def test_names_and_adjectives_in_ly_are_no_adverbs(self):
+        paras = ["Emily left.", "Then Emily saw a deadly butterfly.", "Suddenly, Emily ran quickly."]
+        self.assertEqual(ew.opening_lists(paras)["ly_per_1000"], round(2000.0 / 12, 1))
+        self.assertEqual(ew.text_stats("\n\n".join(paras))["ly_adverbs"]["count"], 2)
+
+    def test_opening_line_is_printed_for_a_real_opening_only(self):
+        for text, want in (("He ran quickly home. " * 200, "-ly adverbs 250.0 per 1000 (published openings 3 to 16), above; opens with speech: no"),
+                           ("He ran home again. " * 200, "-ly adverbs 0.0 per 1000 (published openings 3 to 16); opens with speech: no"),
+                           ("He ran quickly home. " * 20, None)):
+            f = self.tmp / "opening.md"
+            f.write_text(text, encoding="utf-8")
+            code, out = run("stats", str(f))
+            self.assertEqual(code, 0)
+            if want:
+                self.assertIn(want, out)
+            else:
+                self.assertNotIn("opening (fiction)", out)
+
     def test_clarity_lists_fire_on_zombie_prose(self):
         paras = ["# Report",
                  "The committee made a decision about the implementation of the arrangement after consideration.",

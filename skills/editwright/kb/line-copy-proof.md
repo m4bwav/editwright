@@ -55,7 +55,7 @@ From Cameron, *Verbal Hygiene* (1995), ch. 2 and ch. 6.
 Counts are prompts to look, never verdicts. A count names where to read; the finding is what the reading shows.
 - Sentence lengths: look for monotony in a passage (Le Guin, read aloud). Do not push toward short and plain; that is Hemingway's known bias and drags prose to one shape.
 - Close repeats: check each against intent. An echo can be deliberate (Le Guin's crowding); accidental repetition is the target (Browne & King, "once is usually enough").
-- -ly adverbs and dialogue tags: look hardest at adverbs on tags and at ornate tags (Browne & King). A plain count of adverbs is the simple-rule approach writers criticise in AutoCrit.
+- -ly adverbs and dialogue tags: look hardest at adverbs on tags and at ornate tags (Browne & King). A plain count is the simple-rule approach writers criticise in AutoCrit; for the first pages of fiction there is a published range ([opening.md](opening.md)).
 - Filter words, crutch words, was+ing: treat as places to read, like ProWritingAid's narrow named reports. Nothing in the research sets a threshold for them.
 - The `look` block points to [story-checks.md](story-checks.md); the `clarity` and `structure` lines to [clarity.md](clarity.md) and [structure.md](structure.md).
 - Set the genre first (AutoCrit lesson); what counts as a problem depends on it.
